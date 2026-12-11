@@ -40,7 +40,7 @@ We simulate 10,000 plausible 12-month price paths by resampling past monthly pri
 | Deliverable | The GitHub repository plus a 9 to 10 minute video of the group showing the code working and explaining it. No written report or slides | Confirmed by the group |
 | Member numbers | Decided by the group | See the table below |
 
-The full reasoning, the issues found in the proposal, and the sources are in [`docs/CHE-226 Project Plan.pdf`](docs/CHE-226%20Project%20Plan.pdf). The settings live in `config.py`.
+The full reasoning, the issues found in the proposal, and the sources are in [`Project Plan/CHE-226 Project Plan.pdf`](Project%20Plan/CHE-226%20Project%20Plan.pdf). The settings live in `config.py`.
 
 ## Setup
 
@@ -73,19 +73,19 @@ data/                price tables (see data/README.md)
 tests/               one test file per module
 notebooks/           the final notebook (Member 6)
 figures/  results/   generated outputs
-docs/                project plan, role guide and one plan per member (PDF)
+Project Plan/        proposal, project plan, role guide and one plan per member (PDF)
 ```
 
 ## Who owns what
 
 | Member | Name | Module | Branch name | Reviewer | Plan |
 |---|---|---|---|---|---|
-| Member 1 | Muhammad Sanaullah | `inputs.py`, `data/` | `member1-inputs` | Member 3 | [PDF](docs/Member%201%20-%20Data%20-%20inputs.pdf) |
-| Member 2 | Muhammad Hamza | `process_model.py` | `member2-process` | Member 1 | [PDF](docs/Member%202%20-%20Process%20-%20process_model.pdf) |
-| Member 3 | Syed Munif Hussain | `margin_model.py`, `config.py`, `main.py`, repository | `member3-model` | Member 4 | [PDF](docs/Member%203%20-%20Model%20and%20integration%20-%20margin_model.pdf) |
-| Member 4 | Umnah Ilyas | `montecarlo.py` | `member4-montecarlo` | Member 2 | [PDF](docs/Member%204%20-%20Simulation%20-%20montecarlo.pdf) |
-| Member 5 | Muhammad Talha bin Rafaqat | `sensitivity.py` | `member5-sensitivity` | Member 6 | [PDF](docs/Member%205%20-%20Sensitivity%20-%20sensitivity.pdf) |
-| Member 6 | Ayesha Ahmed | `plots.py`, `notebooks/`, README | `member6-plots` | Member 5 | [PDF](docs/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
+| Member 1 | Muhammad Sanaullah | `inputs.py`, `data/` | `member1-inputs` | Member 3 | [PDF](Project%20Plan/Member%201%20-%20Data%20-%20inputs.pdf) |
+| Member 2 | Muhammad Hamza | `process_model.py` | `member2-process` | Member 1 | [PDF](Project%20Plan/Member%202%20-%20Process%20-%20process_model.pdf) |
+| Member 3 | Syed Munif Hussain | `margin_model.py`, `config.py`, `main.py`, repository | `member3-model` | Member 4 | [PDF](Project%20Plan/Member%203%20-%20Model%20and%20integration%20-%20margin_model.pdf) |
+| Member 4 | Umnah Ilyas | `montecarlo.py` | `member4-montecarlo` | Member 2 | [PDF](Project%20Plan/Member%204%20-%20Simulation%20-%20montecarlo.pdf) |
+| Member 5 | Muhammad Talha bin Rafaqat | `sensitivity.py` | `member5-sensitivity` | Member 6 | [PDF](Project%20Plan/Member%205%20-%20Sensitivity%20-%20sensitivity.pdf) |
+| Member 6 | Ayesha Ahmed | `plots.py`, `notebooks/`, README | `member6-plots` | Member 5 | [PDF](Project%20Plan/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
 
 ## How we work on GitHub
 
