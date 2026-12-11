@@ -75,14 +75,14 @@ docs/                project plan, role guide and one plan per member (PDF)
 
 ## Who owns what
 
-| Member | GitHub user | Module | Branch name | Reviewer | Plan |
+| Member | Name | Module | Branch name | Reviewer | Plan |
 |---|---|---|---|---|---|
-| Member 1 | _to fill_ | `inputs.py`, `data/` | `member1-inputs` | Member 3 | [PDF](docs/Member%201%20-%20Data%20-%20inputs.pdf) |
-| Member 2 | _to fill_ | `process_model.py` | `member2-process` | Member 1 | [PDF](docs/Member%202%20-%20Process%20-%20process_model.pdf) |
-| Member 3 | _to fill_ | `margin_model.py`, `config.py`, `main.py`, repository | `member3-model` | Member 4 | [PDF](docs/Member%203%20-%20Model%20and%20integration%20-%20margin_model.pdf) |
-| Member 4 | _to fill_ | `montecarlo.py` | `member4-montecarlo` | Member 2 | [PDF](docs/Member%204%20-%20Simulation%20-%20montecarlo.pdf) |
-| Member 5 | _to fill_ | `sensitivity.py` | `member5-sensitivity` | Member 6 | [PDF](docs/Member%205%20-%20Sensitivity%20-%20sensitivity.pdf) |
-| Member 6 | _to fill_ | `plots.py`, `notebooks/`, README, slides | `member6-plots` | Member 5 | [PDF](docs/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
+| Member 1 | Muhammad Sanaullah | `inputs.py`, `data/` | `member1-inputs` | Member 3 | [PDF](docs/Member%201%20-%20Data%20-%20inputs.pdf) |
+| Member 2 | Muhammad Hamza | `process_model.py` | `member2-process` | Member 1 | [PDF](docs/Member%202%20-%20Process%20-%20process_model.pdf) |
+| Member 3 | Syed Munif Hussain | `margin_model.py`, `config.py`, `main.py`, repository | `member3-model` | Member 4 | [PDF](docs/Member%203%20-%20Model%20and%20integration%20-%20margin_model.pdf) |
+| Member 4 | Umnah Ilyas | `montecarlo.py` | `member4-montecarlo` | Member 2 | [PDF](docs/Member%204%20-%20Simulation%20-%20montecarlo.pdf) |
+| Member 5 | Muhammad Talha bin Rafaqat | `sensitivity.py` | `member5-sensitivity` | Member 6 | [PDF](docs/Member%205%20-%20Sensitivity%20-%20sensitivity.pdf) |
+| Member 6 | Ayesha Ahmed | `plots.py`, `notebooks/`, README, slides | `member6-plots` | Member 5 | [PDF](docs/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
 
 ## How we work on GitHub
 
