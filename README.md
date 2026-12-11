@@ -62,16 +62,16 @@ Once Member 1 has built `data/prices.csv`, run `python main.py`.
 
 ```
 config.py            every constant, with its unit in the comment
-inputs.py            Member 1   read and check the price table
-process_model.py     Member 2   gas use per kg hydrogen (q_g) and CO2
-margin_model.py      Member 3   margin, run-or-shut rule, annual results, run_case()
-montecarlo.py        Member 4   price paths and summary numbers
-sensitivity.py       Member 5   sweep, tornado table, scenarios
-plots.py             Member 6   figures
+inputs.py            Member 1 - Muhammad Sanaullah          read and check the price table
+process_model.py     Member 2 - Muhammad Hamza              gas use per kg hydrogen (q_g) and CO2
+margin_model.py      Member 3 - Syed Munif Hussain          margin, run-or-shut rule, annual results, run_case()
+montecarlo.py        Member 4 - Umnah Ilyas                 price paths and summary numbers
+sensitivity.py       Member 5 - Muhammad Talha bin Rafaqat  sweep, tornado table, scenarios
+plots.py             Member 6 - Ayesha Ahmed                figures
 main.py              run the pipeline once and print the headline numbers
 data/                price tables (see data/README.md)
 tests/               one test file per module
-notebooks/           the final notebook (Member 6)
+notebooks/           Member 6 - Ayesha Ahmed                the final notebook
 figures/  results/   generated outputs
 Project Plan/        proposal, project plan, role guide and one plan per member (PDF)
 ```
