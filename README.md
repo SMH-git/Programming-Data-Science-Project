@@ -47,8 +47,8 @@ The full reasoning, the issues found in the proposal, and the sources are in [`P
 Needs Python 3.9 or newer. The code was tested with Python 3.13, numpy 2.5, pandas 3.0 and matplotlib 3.11.
 
 ```bash
-git clone https://github.com/SMH-git/programming-data-science-project.git
-cd programming-data-science-project
+git clone https://github.com/SMH-git/Programming-Data-Science-Project.git
+cd Programming-Data-Science-Project
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -80,12 +80,12 @@ Project Plan/        proposal, project plan, role guide and one plan per member 
 
 | Member | Name | Module | Branch name | Reviewer | Plan |
 |---|---|---|---|---|---|
-| Member 1 | Muhammad Sanaullah | `inputs.py`, `data/` | `member1-inputs` | Member 3 | [PDF](Project%20Plan/Member%201%20-%20Data%20-%20inputs.pdf) |
-| Member 2 | Muhammad Hamza | `process_model.py` | `member2-process` | Member 1 | [PDF](Project%20Plan/Member%202%20-%20Process%20-%20process_model.pdf) |
-| Member 3 | Syed Munif Hussain | `margin_model.py`, `config.py`, `main.py`, repository | `member3-model` | Member 4 | [PDF](Project%20Plan/Member%203%20-%20Model%20and%20integration%20-%20margin_model.pdf) |
-| Member 4 | Umnah Ilyas | `montecarlo.py` | `member4-montecarlo` | Member 2 | [PDF](Project%20Plan/Member%204%20-%20Simulation%20-%20montecarlo.pdf) |
-| Member 5 | Muhammad Talha bin Rafaqat | `sensitivity.py` | `member5-sensitivity` | Member 6 | [PDF](Project%20Plan/Member%205%20-%20Sensitivity%20-%20sensitivity.pdf) |
-| Member 6 | Ayesha Ahmed | `plots.py`, `notebooks/`, README | `member6-plots` | Member 5 | [PDF](Project%20Plan/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
+| Member 1 | Muhammad Sanaullah | `inputs.py`, `data/` | `member1-inputs` | Member 3 - Syed Munif Hussain | [PDF](Project%20Plan/Member%201%20-%20Data%20-%20inputs.pdf) |
+| Member 2 | Muhammad Hamza | `process_model.py` | `member2-process` | Member 1 - Muhammad Sanaullah | [PDF](Project%20Plan/Member%202%20-%20Process%20-%20process_model.pdf) |
+| Member 3 | Syed Munif Hussain | `margin_model.py`, `config.py`, `main.py`, repository | `member3-model` | Member 4 - Umnah Ilyas | [PDF](Project%20Plan/Member%203%20-%20Model%20and%20integration%20-%20margin_model.pdf) |
+| Member 4 | Umnah Ilyas | `montecarlo.py` | `member4-montecarlo` | Member 2 - Muhammad Hamza | [PDF](Project%20Plan/Member%204%20-%20Simulation%20-%20montecarlo.pdf) |
+| Member 5 | Muhammad Talha bin Rafaqat | `sensitivity.py` | `member5-sensitivity` | Member 6 - Ayesha Ahmed | [PDF](Project%20Plan/Member%205%20-%20Sensitivity%20-%20sensitivity.pdf) |
+| Member 6 | Ayesha Ahmed | `plots.py`, `notebooks/`, README | `member6-plots` | Member 5 - Muhammad Talha bin Rafaqat | [PDF](Project%20Plan/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
 
 ## How we work on GitHub
 
@@ -98,7 +98,7 @@ Project Plan/        proposal, project plan, role guide and one plan per member 
    git push -u origin member4-montecarlo
    ```
 3. Open a pull request into `main` and request your reviewer. The template lists the handover checks.
-4. Someone other than the author approves it, then **Member 3 merges**.
+4. Someone other than the author approves it, then **Member 3 (Syed Munif Hussain) merges**.
 5. Before opening a pull request, and after each merge, bring your branch up to date: `git pull origin main`.
 6. Never change a function's name, inputs or outputs without telling the group. Everyone imports them.
 
@@ -119,10 +119,10 @@ Suggested plan (ours, to adjust; a rough 9 minutes plus a margin):
 
 | Minutes | Who | What |
 |---|---|---|
-| 1 | Member 3 | The question, the model in four lines, the decisions table |
-| 1 each (6) | Members 1 to 6 | Their module: what it does, one assumption, one test, shown running |
-| 1.5 | Member 3 or 6 | Run `python -m pytest` and `python main.py` live, then the notebook ("Restart and run all") and the main figures |
-| 0.5 | Member 5 or 6 | What the results say, and the limitations |
+| 1 | Member 3 - Syed Munif Hussain | The question, the model in four lines, the decisions table |
+| 1 each (6) | Members 1 to 6 (names in the table above) | Their module: what it does, one assumption, one test, shown running |
+| 1.5 | Member 3 - Syed Munif Hussain or Member 6 - Ayesha Ahmed | Run `python -m pytest` and `python main.py` live, then the notebook ("Restart and run all") and the main figures |
+| 0.5 | Member 5 - Muhammad Talha bin Rafaqat or Member 6 - Ayesha Ahmed | What the results say, and the limitations |
 
 Tips: record after the final run so the numbers match the notebook, show the terminal output on screen, and keep each person to their time.
 
@@ -142,12 +142,12 @@ Tips: record after the final run so the numbers match the notebook, show the ter
 ## Status
 
 - [x] Repository layout, shared interfaces, tests, README
-- [ ] Member 1: price table checked against OGRA and NEPRA (`data/prices.csv`)
-- [ ] Member 2: q_g from a heat and mass balance (replaces the proposal's 0.16 in `config.py`)
-- [ ] Member 3: pipeline reviewed and merged end to end with real data
-- [ ] Member 4: simulation reviewed
-- [ ] Member 5: sweep, tornado and scenarios saved to `results/`
-- [ ] Member 6: figures, notebook (with every member's module note and the limitations), README
+- [ ] Member 1 - Muhammad Sanaullah: price table checked against OGRA and NEPRA (`data/prices.csv`)
+- [ ] Member 2 - Muhammad Hamza: q_g from a heat and mass balance (replaces the proposal's 0.16 in `config.py`)
+- [ ] Member 3 - Syed Munif Hussain: pipeline reviewed and merged end to end with real data
+- [ ] Member 4 - Umnah Ilyas: simulation reviewed
+- [ ] Member 5 - Muhammad Talha bin Rafaqat: sweep, tornado and scenarios saved to `results/`
+- [ ] Member 6 - Ayesha Ahmed: figures, notebook (with every member's module note and the limitations), README
 - [ ] Group: record the 9 to 10 minute video, upload it, add the link at the top of this README, confirm with the instructor how to submit
 
 ## Known limitations
