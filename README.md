@@ -2,8 +2,8 @@
 
 CHE-226 Programming and Data Science, NUST SCME. Monte Carlo analysis of the operating margin and shutdown risk of a steam methane reforming (SMR) hydrogen plant under volatile Pakistani RLNG and electricity tariffs.
 
-**Submission deadline:** 31 December 2026 (to be confirmed by the group).  
-**Report and slide format:** to be added.
+**Submission deadline:** 31 December 2026.  
+**What is submitted:** this repository only (code, notebook, README, `requirements.txt`). There is no separate report, slide deck or presentation, so the notebook and this README carry the explanation and the results.
 
 ## The idea in four lines
 
@@ -35,7 +35,8 @@ We simulate 10,000 plausible 12-month price paths by resampling past monthly pri
 | Bootstrap | Detrended as base case, raw drift as a scenario | The 12 raw changes average +1.58% a month, about x1.21 a year |
 | Electricity rate | B-3 average energy rate: Rs 27.00 from 11 Feb 2026, Rs 31 before. Range: off-peak Rs 23.67 to peak Rs 35.68 | [Dawn](https://www.dawn.com/news/1973828) |
 | Exchange rate | Rs 276/USD, sensitivity case near Rs 288 | [SBP customer rates, 2 Dec 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-02-Decemeber-2026.pdf): 276.06 and 276.52. [SBP one-year forward, 4 Dec 2026](https://www.sbp.org.pk/assets/document/mark-to-market-revaluation-exchange-rate-04-december-2026.pdf): 287.20 |
-| Member numbers, report and slide format | Decided by the group | See the table below and the top of this file |
+| Deliverable | The GitHub repository only: no report, slides or presentation | Confirmed by the group |
+| Member numbers | Decided by the group | See the table below |
 
 The full reasoning, the issues found in the proposal, and the sources are in [`docs/CHE-226 Project Plan.pdf`](docs/CHE-226%20Project%20Plan.pdf). The settings live in `config.py`.
 
@@ -82,7 +83,7 @@ docs/                project plan, role guide and one plan per member (PDF)
 | Member 3 | Syed Munif Hussain | `margin_model.py`, `config.py`, `main.py`, repository | `member3-model` | Member 4 | [PDF](docs/Member%203%20-%20Model%20and%20integration%20-%20margin_model.pdf) |
 | Member 4 | Umnah Ilyas | `montecarlo.py` | `member4-montecarlo` | Member 2 | [PDF](docs/Member%204%20-%20Simulation%20-%20montecarlo.pdf) |
 | Member 5 | Muhammad Talha bin Rafaqat | `sensitivity.py` | `member5-sensitivity` | Member 6 | [PDF](docs/Member%205%20-%20Sensitivity%20-%20sensitivity.pdf) |
-| Member 6 | Ayesha Ahmed | `plots.py`, `notebooks/`, README, slides | `member6-plots` | Member 5 | [PDF](docs/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
+| Member 6 | Ayesha Ahmed | `plots.py`, `notebooks/`, README | `member6-plots` | Member 5 | [PDF](docs/Member%206%20-%20Figures%20and%20delivery%20-%20plots.pdf) |
 
 ## How we work on GitHub
 
@@ -106,7 +107,7 @@ docs/                project plan, role guide and one plan per member (PDF)
 3. Everyone else starts in parallel. Members 1 and 2 are research and take longest. Member 4 can use the draft gas file. Member 6 plots made-up arrays. Member 5 writes sweep and tornado code against the working model.
 4. First end-to-end run with q_g = 0.16: `python main.py --demo`.
 5. Swap in real data (Member 1) and the calculated q_g (Member 2), then run the sensitivity analysis (Member 5).
-6. Member 6 plugs in real results, runs the notebook with "Restart and run all", assembles the report and slides.
+6. Member 6 plugs in real results, runs the notebook with "Restart and run all", and finishes the README. Every member writes a short note on their module (what it does, assumptions, sources) into the notebook's Markdown cells, and Member 6 assembles them.
 
 ## Interfaces
 
@@ -127,9 +128,11 @@ docs/                project plan, role guide and one plan per member (PDF)
 - [ ] Member 3: pipeline reviewed and merged end to end with real data
 - [ ] Member 4: simulation reviewed
 - [ ] Member 5: sweep, tornado and scenarios saved to `results/`
-- [ ] Member 6: figures, notebook, report, slides
+- [ ] Member 6: figures, notebook (with every member's module note and the limitations), README
 
 ## Known limitations
+
+State these in the notebook too, since there is no separate report.
 
 - The simulation resamples only 12 monthly price changes (April 2026 has no notified price), so the spread comes from a very small sample. The paths are not forecasts.
 - The plant size is a representative 15 t/day, not a specific plant. The fixed cost F is scaled from US reference data and is rough.
