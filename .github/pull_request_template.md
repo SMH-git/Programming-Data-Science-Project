@@ -9,4 +9,4 @@
 - [ ] My named reviewer ran it from a fresh clone
 
 ## Reviewer
-<!-- Request your reviewer from the README table. Someone other than the author approves; Member 3 merges. -->
+<!-- Request your reviewer from the README table. Someone other than the author approves; Member 3 (Syed Munif Hussain) merges. -->
