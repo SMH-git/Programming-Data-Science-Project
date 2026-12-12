@@ -1,52 +1,84 @@
 # plots.py (Member 6)
 import os
+
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")                 # draw to files, no window needed
 import matplotlib.pyplot as plt
+
 
 def fake_results(N=2000, seed=0):
     """Made-up arrays of the right shape, so plotting can start on day one."""
     rng = np.random.default_rng(seed)
     gas = 17 * np.exp(np.cumsum(rng.normal(0, 0.12, (N, 12)), axis=1))
-    Z = rng.normal(2e6, 3e6, (N, 12)) / 12
-    return {"gas": gas, "Z": Z, "running": rng.random((N, 12)) > 0.2}
+    Z_no_rule = rng.normal(0, 3e6, (N, 12)) / 12
+    Z = np.maximum(Z_no_rule, -181_000)
+    h2 = [2.0, 2.5, 3.0, 3.5, 4.0]
+    sweep = pd.DataFrame({"c_H": h2, "mean_profit": [-1.8e6, -1.0e6, 0.3e6, 2.1e6, 4.2e6],
+                          "p10_profit": [-2.2e6, -2.3e6, -2.3e6, -1.8e6, -0.9e6],
+                          "p90_profit": [-0.6e6, 1.5e6, 4.0e6, 6.5e6, 8.9e6],
+                          "mean_shut_months": [9.5, 7.3, 3.8, 2.2, 1.3]})
+    months = pd.DataFrame({"month": ["Jun 2026", "Jul 2026", "Aug 2026"],
+                           "monthly_profit": [-83_000, -181_000, 165_000]})
+    return {"gas": gas, "Z": Z, "Z_no_rule": Z_no_rule, "running": rng.random((N, 12)) > 0.2,
+            "sweep": sweep, "months": months}
 
-def plot_price_fan(gas):
-    months = np.arange(1, 13)
+
+def plot_price_fan(gas, history=None, g_star=None):
+    """Simulated gas prices (10th to 90th percentile and median); real history if given."""
     p10, p50, p90 = np.percentile(gas, [10, 50, 90], axis=0)
-    fig, ax = plt.subplots(figsize=(6, 3.5))
-    ax.fill_between(months, p10, p90, alpha=0.3, label="P10 to P90")
-    ax.plot(months, p50, label="Median")
-    ax.set(xlabel="Month of simulated year", ylabel="RLNG price ($/MMBtu)",
-           title="Simulated gas price paths")
-    ax.legend()
+    fig, ax = plt.subplots(figsize=(8, 4))
+    start = len(history) - 1 if history is not None else 0
+    x = list(range(start, start + 13)) if history is not None else list(range(1, 13))
+    if history is not None:
+        ax.plot(range(len(history)), history, "o-", color="black", label="real RLNG price")
+        p10, p50, p90 = [np.r_[history[-1], p] for p in (p10, p50, p90)]
+    ax.fill_between(x, p10, p90, alpha=0.25, label="simulated 10th to 90th percentile")
+    ax.plot(x, p50, color="tab:blue", label="simulated median")
+    if g_star is not None:
+        ax.axhline(g_star, color="red", ls="--", label=f"shut-down price ${g_star:.1f}")
+    ax.set(xlabel="Month", ylabel="RLNG price ($/MMBtu)",
+           title="Gas price: real history and simulated years")
+    ax.legend(fontsize=8)
     return fig
+
+
+def plot_real_months(month_table):
+    """Profit or loss in each real month."""
+    fig, ax = plt.subplots(figsize=(7, 4))
+    z = month_table["monthly_profit"] / 1e6
+    ax.bar(month_table["month"], z, color=["green" if v > 0 else "red" for v in z])
+    ax.axhline(0, color="black")
+    ax.set(ylabel="Profit (million $)", title="Plant profit in each real month")
+    return fig
+
 
 def plot_profit_hist(Z, Z_no_rule=None):
-    fig, ax = plt.subplots(figsize=(6, 3.5))
-    ax.hist(Z.sum(axis=1) / 1e6, bins=50, alpha=0.6, label="With shutdown rule")
+    fig, ax = plt.subplots(figsize=(7, 4))
     if Z_no_rule is not None:
-        ax.hist(Z_no_rule.sum(axis=1) / 1e6, bins=50, alpha=0.6, label="Always run")
+        ax.hist(Z_no_rule.sum(axis=1) / 1e6, bins=60, alpha=0.5, label="never shuts down")
+    ax.hist(Z.sum(axis=1) / 1e6, bins=60, alpha=0.5, label="shuts down when u < 0")
+    ax.axvline(0, color="black")
     ax.set(xlabel="Annual operating profit (million $)", ylabel="Simulated years",
-           title="Annual profit")
+           title="Yearly profit")
     ax.legend()
     return fig
 
-def plot_shutdown_months(running):
-    shut = (~running).sum(axis=1)
-    fig, ax = plt.subplots(figsize=(6, 3.5))
-    ax.bar(range(13), np.bincount(shut, minlength=13) / len(shut))
-    ax.set(xlabel="Shut months in a year", ylabel="Share of simulated years",
-           title="Shutdown months")
+
+def plot_h2_effect(sweep):
+    """Left: mean profit with the 10th to 90th percentile band. Right: months shut."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+    ax1.plot(sweep["c_H"], sweep["mean_profit"] / 1e6, "o-", label="mean")
+    ax1.fill_between(sweep["c_H"], sweep["p10_profit"] / 1e6, sweep["p90_profit"] / 1e6,
+                     alpha=0.25, label="10th to 90th percentile")
+    ax1.axhline(0, color="black", lw=1)
+    ax1.set(title="Yearly profit", xlabel="Hydrogen price ($ per kg)", ylabel="million $")
+    ax1.legend(fontsize=8)
+    ax2.plot(sweep["c_H"], sweep["mean_shut_months"], "s-", color="tab:orange")
+    ax2.set(title="Months shut down per year", xlabel="Hydrogen price ($ per kg)", ylabel="months")
     return fig
 
-def plot_tornado(df):
-    df = df.sort_values("swing")
-    fig, ax = plt.subplots(figsize=(6, 3.5))
-    ax.barh(df["input"], df["swing"] / 1e6)
-    ax.set(xlabel="Swing in mean annual profit (million $)", title="Tornado")
-    return fig
 
 def save(fig, name):
     os.makedirs("figures", exist_ok=True)      # create the folder if it is missing
