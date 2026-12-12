@@ -27,3 +27,4 @@ def cfg(demo_csv):
 def hand_cfg():
     """The Project Plan's worked hand check: c_H = $2, q_g = 0.16, q_e = 0.13."""
     return {**CFG, "c_H": 2.0, "q_g": 0.16, "q_e": 0.13}
+# (one test file per module, plus one that checks the single-file version)
