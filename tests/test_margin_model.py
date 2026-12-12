@@ -1,16 +1,14 @@
 import numpy as np
 import pytest
 from inputs import to_usd
-from margin_model import breakeven_gas, monthly_profit, run_case, unit_margin
+from margin_model import breakeven_gas, monthly_profit, run_case, run_years, unit_margin
 
 
 def test_hand_check(hand_cfg):
     e = to_usd(27.00 + 2.37)
-    u = unit_margin(np.array([[16.9839]]), np.array([[e]]), hand_cfg)
-    assert u[0, 0] == pytest.approx(-0.731, abs=0.001)         # plant should shut
+    assert unit_margin(16.9839, e, hand_cfg) == pytest.approx(-0.731, abs=0.001)   # plant should shut
     assert breakeven_gas(e, hand_cfg) == pytest.approx(12.41, abs=0.01)
-    Z, running = monthly_profit(np.full((1, 12), 16.9839), np.full((1, 12), e), hand_cfg)
-    assert not running.any() and (Z == -hand_cfg["F"]).all()
+    assert monthly_profit(16.9839, e, hand_cfg) == -hand_cfg["F"]
 
 
 def test_sign_flips_at_breakeven(hand_cfg):
@@ -19,15 +17,40 @@ def test_sign_flips_at_breakeven(hand_cfg):
     assert unit_margin(g_star - 0.01, e, hand_cfg) > 0 > unit_margin(g_star + 0.01, e, hand_cfg)
 
 
-@pytest.mark.parametrize("g", [8.0, 16.9839])
-def test_rules_agree_at_constant_prices(hand_cfg, g):
-    e = to_usd(27.00 + 2.37)
-    G, E = np.full((5, 12), g), np.full((5, 12), e)
-    c = {**hand_cfg, "gas_start": g, "elec_start": e}     # month 1 starts from the same constant
-    assert np.allclose(monthly_profit(G, E, c, "A")[0], monthly_profit(G, E, c, "B")[0])
+def test_constant_prices_give_the_hand_value_every_month(cfg):
+    e = cfg["elec_start"]
+    for g in (8.0, 16.9839):
+        c = {**cfg, "gas_start": g}
+        Z, running = run_years(np.full((5, 12), g), np.full((5, 12), e), c)
+        assert np.allclose(Z, monthly_profit(g, e, c))
+        assert running.all() == (unit_margin(g, e, c) >= 0)
+
+
+def test_rule_uses_last_months_price(hand_cfg):
+    """Month 2 runs because month 1 looked good, but it earns the loss at its own price."""
+    c = {**hand_cfg, "gas_start": 8.0, "elec_start": 0.1064}     # u(8.0) > 0, u(20) < 0
+    gas = np.array([[20.0, 8.0] + [8.0] * 10])
+    elec = np.full((1, 12), 0.1064)
+    Z, running = run_years(gas, elec, c)
+    assert running[0, 0]                                     # decided on the start price 8.0
+    assert Z[0, 0] == pytest.approx(c["m"] * unit_margin(20.0, 0.1064, c) - c["F"])
+    assert not running[0, 1]                                 # last month (20.0) was bad: shut
+    assert Z[0, 1] == -c["F"]
+
+
+def test_never_shutting_down_runs_every_month(hand_cfg):
+    G, E = np.full((3, 12), 30.0), np.full((3, 12), 0.1064)
+    Z, running = run_years(G, E, hand_cfg, can_shut=False)
+    assert running.all() and (Z < -hand_cfg["F"]).all()
 
 
 def test_run_case_shapes_and_repeatability(cfg):
-    a, b = run_case(cfg), run_case(cfg)
-    assert a["Z"].shape == (cfg["N"], 12) == a["running"].shape
+    c = {**cfg, "N": 300}
+    a, b = run_case(c), run_case(c)
+    assert a["Z"].shape == (300, 12) == a["running"].shape
     assert a["mean_profit"] == b["mean_profit"]
+
+
+def test_shutdown_rule_is_worth_something_when_gas_is_high(cfg):
+    out = run_case({**cfg, "N": 300, "c_H": 2.0})
+    assert out["mean_profit"] > out["mean_profit_no_rule"]
