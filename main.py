@@ -1,18 +1,20 @@
-"""Run the whole pipeline once and print the headline numbers.
+"""Run the whole pipeline once, print the headline numbers and save the tables and figures.
 
     python main.py           uses data/prices.csv (built by Member 1)
     python main.py --demo    uses draft gas prices plus a DUMMY electricity charge
-                             (for testing the pipeline; the numbers are not results)
+                             (for testing the pipeline; the numbers are not results,
+                             and nothing is saved)
 """
 import argparse
 import os
 
+import pandas as pd
+
+import plots
 from config import CFG
 from inputs import make_demo_prices
-from margin_model import run_case
-
-KEYS = ("mean_profit", "p10_profit", "p90_profit", "mean_margin",
-        "mean_shut_months", "p_any_shutdown", "se_p_any_shutdown", "mean_profit_no_rule")
+from margin_model import breakeven_gas, build_paths, real_months, run_case
+from sensitivity import sweep_cH
 
 
 def main():
@@ -29,9 +31,39 @@ def main():
         raise SystemExit(f"{cfg['prices_path']} not found. Member 1 builds it "
                          "(see data/README.md). To test the pipeline now, run: python main.py --demo")
 
-    out = run_case(cfg)
-    for k in KEYS:
-        print(f"{k:22s} {out[k]:,.4f}")
+    prices, gas, elec = build_paths(cfg)
+    out = run_case(cfg, paths=(gas, elec))
+    sweep = sweep_cH(cfg)
+    table = real_months(prices, cfg)
+    g_star = breakeven_gas(cfg["elec_start"], cfg)
+    cost = cfg["q_g"] * cfg["gas_start"] + cfg["q_e"] * cfg["elec_start"]
+
+    print(f"Cost of 1 kg of hydrogen at the latest prices: ${cost:.2f}; it sells for ${cfg['c_H']:.2f}")
+    print(f"Shut-down gas price g*: ${g_star:.2f} per MMBtu")
+    print(f"Hydrogen price where the latest month breaks even: ${cost:.2f} per kg\n")
+    print(f"{cfg['N']:,} simulated years at c_H = ${cfg['c_H']:.2f} per kg (million $ per year):")
+    print(f"   mean {out['mean_profit'] / 1e6:+.2f}   P10 {out['p10_profit'] / 1e6:+.2f}"
+          f"   P90 {out['p90_profit'] / 1e6:+.2f}   months shut {out['mean_shut_months']:.2f}")
+    print(f"   never shutting down: mean {out['mean_profit_no_rule'] / 1e6:+.2f}\n")
+    print("Hydrogen price sweep (million $ per year):")
+    for _, r in sweep.iterrows():
+        print(f"   ${r['c_H']:.2f}   mean {r['mean_profit'] / 1e6:+6.2f}   P10 {r['p10_profit'] / 1e6:+6.2f}"
+              f"   P90 {r['p90_profit'] / 1e6:+6.2f}   months shut {r['mean_shut_months']:5.2f}")
+
+    if args.demo:
+        return
+    os.makedirs("results", exist_ok=True)
+    pd.DataFrame([{k: out[k] for k in ("mean_profit", "p10_profit", "p90_profit",
+                                       "mean_shut_months", "mean_profit_no_rule")}]).to_csv(
+        "results/headline.csv", index=False)
+    sweep.to_csv("results/hydrogen_price_sweep.csv", index=False)
+    table.to_csv("results/margin_each_month.csv", index=False)
+    history = prices["gas_usd_mmbtu"].dropna().tolist()
+    plots.save(plots.plot_price_fan(gas, history, g_star), "1_gas_prices_and_simulation")
+    plots.save(plots.plot_real_months(table), "2_profit_each_month")
+    plots.save(plots.plot_profit_hist(out["Z"], out["Z_no_rule"]), "3_yearly_profit")
+    plots.save(plots.plot_h2_effect(sweep), "4_effect_of_h2_price")
+    print("\nSaved tables to results/ and figures to figures/")
 
 
 if __name__ == "__main__":
