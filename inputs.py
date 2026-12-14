@@ -1,4 +1,4 @@
-# inputs.py (Member 1)
+# inputs.py
 import pandas as pd
 
 def to_usd(rs, rate=276):
@@ -33,7 +33,7 @@ def build_prices(gas_csv, nepra_csv, out="prices.csv"):
 
 def make_demo_prices(out, gas_csv="data/rlng_sngpl_transmission.csv"):
     """DEMO ONLY. Draft gas prices plus a flat dummy electricity charge (Rs 27.00 + Rs 2.37).
-    Lets the pipeline run before Member 1 has collected the real NEPRA figures.
+    Lets the pipeline run before the real NEPRA figures are collected.
     Results from this table are NOT results."""
     gas = pd.read_csv(gas_csv, parse_dates=["month"]).rename(
         columns={"usd_per_mmbtu": "rlng_transmission_usd"})
