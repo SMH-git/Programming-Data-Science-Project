@@ -57,7 +57,7 @@ def real_months(prices, cfg, last=6):
 
 
 def build_paths(cfg):
-    """Read the price table and simulate the price paths. Returns prices, gas, elec."""
+    """Reads the price table and simulates the price paths. Returns prices, gas, elec."""
     prices = load_prices(cfg["prices_path"], cfg["fx"])
     gas, elec = simulate_paths(prices, cfg["N"], cfg["seed"], cfg["detrend"],
                                cfg["gas_start"], cfg["elec_start"])
@@ -65,7 +65,7 @@ def build_paths(cfg):
 
 
 def run_case(cfg, paths=None, with_no_rule=True):
-    """One full run; the other modules call this. Pass paths=(gas, elec) to reuse the same
+    """One full run, used by the other modules. With paths=(gas, elec) it reuses the same
     simulated prices, as the hydrogen price sweep does."""
     if paths is None:
         _, gas, elec = build_paths(cfg)
