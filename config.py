@@ -2,7 +2,7 @@
 CFG = {
     "c_H": 3.0,             # $/kg hydrogen value: OUR JUDGEMENT. Headline case; the sweep runs $2 to $4
     "q_g": 0.1532,          # MMBtu/kg  from process_model.gas_needed() with its default assumptions.
-                            # PROVISIONAL: Member 2 replaces it once the heat numbers have sources
+                            # PROVISIONAL: replace it once the heat numbers have sources
     "q_e": 0.13,            # kWh/kg    US EIA AEO2026 Hydrogen Market Module, Table 2 (SMR)
     "m": 410_625,           # kg per running month  (15,000 x 365/12 x 0.90)
     "F": 181_000,           # $ per month fixed cost: EIA $0.11/kg scaled up to our small plant (rough)
