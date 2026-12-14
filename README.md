@@ -29,7 +29,7 @@ The program simulates 10,000 possible 12-month price paths. It builds each one b
 | Plant size | 15 t/day | Hydrogen needed for diesel desulphurisation at Attock Refinery's 12,500 barrel/day unit |
 | Hydrogen value c_H | Sweep $2 to $4/kg, headline $3.00 | Our judgment. The US price was $2.65/kg in Q1 2026 ([Expert Market Research](https://www.expertmarketresearch.com/price-forecast/hydrogen-price-trends), a commercial source). At the latest prices the plant breaks even at about $2.62/kg |
 | Decision rule | Decide on last month's notified price, earn the profit at the actual price | OGRA announces prices during or after the month |
-| Price simulation | Resample the real monthly price ratios after removing their average rise ("detrending"). Set `detrend` to `False` in `config.py` to keep the rise | The 12 real gas changes average +1.6% a month, about x1.21 a year |
+| Price simulation | Resample the real monthly price ratios after removing their average rise ("detrending"). With `detrend` set to `False` in `config.py`, the rise is kept | The 12 real gas changes average +1.6% a month, about x1.21 a year |
 | Electricity rate | B-3 average energy rate: Rs 27.00 from 11 Feb 2026, Rs 31 before | [Dawn](https://www.dawn.com/news/1973828) |
 | Exchange rate | Rs 276/USD | [SBP customer rates, 2 Dec 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-02-Decemeber-2026.pdf): 276.06 and 276.52 |
 | Electricity use, fixed cost, capacity factor | q_e 0.13 kWh/kg, F scaled from $0.11/kg, 90% | US EIA, AEO2026 Hydrogen Market Module assumptions, Tables 1 and 2 (SMR column). We scaled F up for our smaller plant, which is our own assumption |
@@ -38,9 +38,9 @@ The program simulates 10,000 possible 12-month price paths. It builds each one b
 
 All settings live in `config.py`.
 
-## Setup
+## Running the project
 
-Needs Python 3.9 or newer. The code was tested with Python 3.13, numpy 2.5, pandas 3.0 and matplotlib 3.11.
+The project needs Python 3.9 or newer. The code was tested with Python 3.13, numpy 2.5, pandas 3.0 and matplotlib 3.11. The commands below install it and run the tests and the demo.
 
 ```bash
 git clone https://github.com/SMH-git/Programming-Data-Science-Project.git
@@ -52,7 +52,7 @@ python -m pytest                 # all tests should pass
 python main.py --demo            # whole pipeline on dummy electricity data (numbers are NOT results)
 ```
 
-Once you have built `data/prices.csv` (see `data/README.md`), run `python main.py`. It prints the headline numbers, saves tables to `results/` and saves figures to `figures/`.
+Once `data/prices.csv` exists (see `data/README.md`), `python main.py` prints the headline numbers, saves tables to `results/` and saves figures to `figures/`.
 
 ## Folder layout
 
@@ -86,7 +86,7 @@ figures/  results/   generated outputs
 ## Known limitations
 
 - The simulation resamples only 12 monthly price changes, because April 2026 has no notified price. The spread therefore rests on a very small sample, and the paths are not forecasts.
-- The hydrogen value ($3.00) is our judgment. Mean yearly profit crosses zero at about $2.90 per kg: in the sweep it is negative at $2.75 and positive at $3.00. The plant size, 15 t/day, is representative and not a specific plant. The fixed cost F is scaled from US reference data, so treat it as rough.
+- The hydrogen value ($3.00) is our judgment. Mean yearly profit crosses zero at about $2.90 per kg: in the sweep it is negative at $2.75 and positive at $3.00. The plant size, 15 t/day, is representative and not a specific plant. The fixed cost F is scaled from US reference data, so it is a rough figure.
 - `q_g` depends on a guessed heat recovery and on average heat capacities that have no source yet. It runs from 0.150 to 0.164 MMBtu/kg as heat recovery goes from 70% down to 30%.
 - Gas and electricity changes are drawn separately. The gas prices come from news reports of OGRA notifications, and they still need checking against OGRA's own pages.
 - A refinery cannot stop desulphurising just because hydrogen is costly, so we model the plant as a merchant supplier whose customer has another hydrogen source. Restart costs, minimum downtime and take-or-pay gas contracts are left out.
