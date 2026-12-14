@@ -7,8 +7,8 @@ H2_PRICES = [2.00, 2.25, 2.50, 2.75, 3.00, 3.25, 3.50, 3.75, 4.00]    # $/kg
 
 
 def sweep_cH(cfg, values=H2_PRICES):
-    """Profit and shutdown months as the hydrogen value rises. The SAME simulated prices
-    are used for every value, so only the hydrogen price changes."""
+    """Profit and months shut as the hydrogen value rises. Every value uses the same
+    simulated prices, so only the hydrogen price changes."""
     _, gas, elec = build_paths(cfg)
     rows = []
     for c in values:
