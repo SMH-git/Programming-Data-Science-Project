@@ -1,9 +1,9 @@
-"""Run the whole pipeline once, print the headline numbers and save the tables and figures.
+"""Run the whole pipeline, print the headline numbers and save the tables and figures.
 
     python main.py           uses data/prices.csv (see data/README.md)
-    python main.py --demo    uses draft gas prices plus a DUMMY electricity charge
-                             (for testing the pipeline; the numbers are not results,
-                             and nothing is saved)
+    python main.py --demo    uses draft gas prices and a dummy electricity charge.
+                             It tests the pipeline, saves nothing, and its numbers
+                             are not results.
 """
 import argparse
 import os
@@ -26,10 +26,10 @@ def main():
     if args.demo:
         os.makedirs("results", exist_ok=True)
         cfg["prices_path"] = make_demo_prices("results/demo_prices.csv")
-        print("DEMO MODE: dummy electricity table. These numbers are NOT results.\n")
+        print("Demo mode: dummy electricity table. These numbers are not results.\n")
     elif not os.path.exists(cfg["prices_path"]):
-        raise SystemExit(f"{cfg['prices_path']} not found. build it "
-                         "(see data/README.md). To test the pipeline now, run: python main.py --demo")
+        raise SystemExit(f"{cfg['prices_path']} not found. Build it (see data/README.md), "
+                         "or test the pipeline now with: python main.py --demo")
 
     prices, gas, elec = build_paths(cfg)
     out = run_case(cfg, paths=(gas, elec))
