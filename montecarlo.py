@@ -31,18 +31,19 @@ def typical_ratio(ratios):
 
 
 def remove_drift(ratios):
-    """Divide every ratio by the average ratio."""
+    """Divides every ratio by the average ratio."""
     typical = typical_ratio(ratios)
     return [r / typical for r in ratios]
 
 
 def simulate_paths(prices, N=10_000, seed=42, detrend=True, gas_start=16.9839, elec_start=0.1064):
-    """Return gas and electricity arrays, each of shape (N, 12)."""
+    """Returns gas and electricity arrays, each of shape (N, 12)."""
     gas_r = price_ratios(prices["gas_usd_mmbtu"])
     elec_r = price_ratios(prices["elec_usd_kwh"])
     if not gas_r or not elec_r:
-        raise ValueError("Not enough prices to work out monthly changes. Fill in the electricity "
-                         "columns of data/prices.csv (see data/README.md), or run main.py --demo.")
+        raise ValueError("Not enough prices to work out monthly changes. The gas and electricity "
+                         "columns of data/prices.csv each need two consecutive months (see "
+                         "data/README.md). main.py --demo uses dummy electricity data instead.")
     if detrend:
         gas_r, elec_r = remove_drift(gas_r), remove_drift(elec_r)
     rng = random.Random(seed)                      # same seed, same paths
