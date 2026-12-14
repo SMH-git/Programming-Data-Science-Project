@@ -1,6 +1,6 @@
 # process_model.py
 # Gas needed per kg of hydrogen, from a mass balance and a heat balance.
-# Reaction: CH4 + 2 H2O -> CO2 + 4 H2 (overall, needs heat)
+# Overall reaction, which needs heat: CH4 + 2 H2O -> CO2 + 4 H2
 
 H2_MOL_PER_KG = 496.0          # 1000 g / 2.016 g per mol
 CH4_HHV_MJ_PER_MOL = 0.8903    # 890.3 kJ/mol, higher heating value of methane
@@ -11,19 +11,19 @@ CO2_KG_PER_MOL = 0.04401
 def gas_needed(conv=0.84, recov=0.90, y=0.70, steam_ratio=3.0,
                furnace_eff=0.88, heat_recovered=0.5):
     """Natural gas per kg of hydrogen (MMBtu/kg) = gas fed + gas burned.
-    Returns a dictionary with every step, so it can be printed and checked.
+    Returns a dictionary with every step, so each one can be printed and checked.
 
-    ASSUMPTIONS (change them here):
-      conv 0.84, recov 0.90, y 0.70, steam_ratio 3, furnace_eff 0.88 are typical values.
-      heat_recovered 0.5 is a guess: the share of the feed and steam heating duty that is
-        recovered from hot process gas. q_g depends on it.
-      The average heat capacities 57.7 and 38.1 J/mol/K in Step 2 are NOT yet sourced.
-        Replace them with values from a source (for example the NIST
-        Chemistry WebBook) and list the source here.
-    SOURCES: reaction heats +206 and -41 kJ/mol are the two steps of the overall +165
-      kJ/mol quoted in the proposal (reference [12]); methane HHV 890.3 kJ/mol."""
+    Assumptions (change them here):
+      conv 0.84, recov 0.90, y 0.70, steam_ratio 3 and furnace_eff 0.88 are typical values.
+      heat_recovered 0.5 is a guess: the share of the feed and steam heating duty that comes
+        back from hot process gas. q_g depends on it.
+      The average heat capacities 57.7 and 38.1 J/mol/K in Step 2 have no source yet.
+        Replace them with sourced values (for example from the NIST Chemistry WebBook)
+        and name the source here.
+    Sources: the reaction heats +206 and -41 kJ/mol are the two steps of the overall +165
+      kJ/mol quoted in the proposal (reference [12]); methane HHV is 890.3 kJ/mol."""
     # Step 1 - mass balance: mol CH4 fed per kg H2 (1 kg H2 = 496 mol)
-    # each CH4 that reacts gives (3 + y) H2; only conv reacts, only recov is kept
+    # each CH4 that reacts gives (3 + y) H2; only conv of it reacts, and only recov of the H2 is kept
     ch4 = H2_MOL_PER_KG / (recov * conv * (3 + y))               # mol CH4 fed
     steam = steam_ratio * ch4                                     # mol water
 
@@ -34,7 +34,7 @@ def gas_needed(conv=0.84, recov=0.90, y=0.70, steam_ratio=3.0,
     warm = (ch4 * 57.7 * 825 + steam * 38.1 * 750) / 1e6          # gases up to 850 C (average Cp)
     heat = reaction + (1 - heat_recovered) * (boil + warm)
 
-    # Step 3 - the leftover PSA "tail gas" is burned first, buy only what is missing
+    # Step 3 - the leftover PSA "tail gas" is burned first; we buy only what is missing
     fuel_needed = heat / furnace_eff                              # MJ
     tail_gas = ((1 - conv) * ch4 * CH4_HHV_MJ_PER_MOL             # unreacted CH4
                 + (1 - y) * conv * ch4 * 0.2830                   # unshifted CO
