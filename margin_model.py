@@ -17,16 +17,16 @@ def breakeven_gas(elec, cfg):
 
 
 def monthly_profit(gas, elec, cfg):
-    """Profit in one month when the price is known: one number in, one number out."""
+    """Profit in one month when the prices are known."""
     u = unit_margin(gas, elec, cfg)
     return cfg["m"] * u - cfg["F"] if u >= 0 else -cfg["F"]      # shut month: only pay F
 
 
 def run_years(gas_paths, elec_paths, cfg, can_shut=True):
     """Monthly profit Z and running flags for every simulated year, both of shape (N, 12).
-    The plant decides on LAST month's price (in month 1 that is the latest real price): it
-    runs if that margin was positive. It earns its profit at THIS month's actual price.
-    can_shut=False means it never shuts down (to see what the rule is worth)."""
+    The plant decides on last month's price (in month 1, the latest real price) and runs
+    if that margin was not negative. It earns its profit at this month's actual price.
+    With can_shut=False it never shuts down, which shows what the rule is worth."""
     n_years = len(gas_paths)
     Z = np.zeros((n_years, 12))
     running = np.ones((n_years, 12), dtype=bool)
@@ -44,7 +44,7 @@ def run_years(gas_paths, elec_paths, cfg, can_shut=True):
 
 
 def real_months(prices, cfg, last=6):
-    """RUN or SHUT and the profit for each of the last real months (price known in advance)."""
+    """RUN or SHUT, and the profit, for each of the last real months (prices known in advance)."""
     rows = []
     real = prices.dropna(subset=["gas_usd_mmbtu"]).tail(last)
     for month, g in zip(real["month"], real["gas_usd_mmbtu"]):
@@ -65,8 +65,8 @@ def build_paths(cfg):
 
 
 def run_case(cfg, paths=None, with_no_rule=True):
-    """One full run. Everyone else calls this. Pass paths=(gas, elec) to reuse the same
-    simulated prices, as the hydrogen-price sweep does."""
+    """One full run; the other modules call this. Pass paths=(gas, elec) to reuse the same
+    simulated prices, as the hydrogen price sweep does."""
     if paths is None:
         _, gas, elec = build_paths(cfg)
     else:
