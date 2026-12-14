@@ -1,4 +1,4 @@
-# process_model.py (Member 2)
+# process_model.py
 # Gas needed per kg of hydrogen, from a mass balance and a heat balance.
 # Reaction: CH4 + 2 H2O -> CO2 + 4 H2 (overall, needs heat)
 
@@ -18,7 +18,7 @@ def gas_needed(conv=0.84, recov=0.90, y=0.70, steam_ratio=3.0,
       heat_recovered 0.5 is a guess: the share of the feed and steam heating duty that is
         recovered from hot process gas. q_g depends on it.
       The average heat capacities 57.7 and 38.1 J/mol/K in Step 2 are NOT yet sourced.
-        Member 2: replace them with values from a source (for example the NIST
+        Replace them with values from a source (for example the NIST
         Chemistry WebBook) and list the source here.
     SOURCES: reaction heats +206 and -41 kJ/mol are the two steps of the overall +165
       kJ/mol quoted in the proposal (reference [12]); methane HHV 890.3 kJ/mol."""
