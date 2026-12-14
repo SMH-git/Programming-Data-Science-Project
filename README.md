@@ -2,7 +2,7 @@
 
 Monte Carlo analysis of the operating margin and shutdown risk of a steam methane reforming (SMR) hydrogen plant under volatile Pakistani RLNG and electricity tariffs (CHE-226 Programming and Data Science, NUST SCME).
 
-## The idea in four lines
+## How the model works
 
 ```
 margin per kg   u = c_H - q_g*g - q_e*e              ($/kg)
@@ -20,21 +20,21 @@ annual profit   P = sum of 12 months
 | e | electricity price (energy charge + fuel adjustment) | $/kWh |
 | m, F | output of a running month, monthly fixed cost | kg, $ |
 
-We simulate 10,000 plausible 12-month price paths by resampling the real month-to-month price ratios (a bootstrap), starting from the latest price. Each month the plant decides on **last month's** price (the one already announced) and earns its profit at **this month's** actual price. We report, for yearly profit, the **mean, the 10th and 90th percentile (P10, P90)** and the **average number of months shut**, and repeat the run for hydrogen values from $2 to $4 per kg. Break-even gas price: g* = (c_H - q_e*e) / q_g.
+The program simulates 10,000 possible 12-month price paths. It builds each one by resampling the real month-to-month price ratios (a bootstrap), starting from the latest price. Each month the plant decides on last month's price, which has already been announced, and earns its profit at this month's actual price. For yearly profit we report the mean, the 10th and 90th percentiles (P10, P90) and the average number of months shut. We then repeat the run for hydrogen values from $2 to $4 per kg. The break-even gas price is g* = (c_H - q_e*e) / q_g.
 
 ## Assumptions and sources
 
 | Item | Choice | Basis |
 |---|---|---|
-| Plant size | 15 t/day | Diesel desulphurisation demand at Attock Refinery's 12,500 barrel/day unit |
-| Hydrogen value c_H | Sweep $2 to $4/kg, headline $3.00 | Our judgment. US price $2.65/kg in Q1 2026 ([Expert Market Research](https://www.expertmarketresearch.com/price-forecast/hydrogen-price-trends), commercial source). The latest month breaks even at about $2.62/kg |
-| Decision rule | Decide on last month's notified price, earn the profit at the actual price | OGRA notifies prices during or after the month |
-| Price simulation | Resample the real monthly price ratios, with the average rise removed ("detrended"). Set `detrend` to `False` in `config.py` to keep the rise | The 12 real gas changes average +1.6% a month, about x1.21 a year |
+| Plant size | 15 t/day | Hydrogen needed for diesel desulphurisation at Attock Refinery's 12,500 barrel/day unit |
+| Hydrogen value c_H | Sweep $2 to $4/kg, headline $3.00 | Our judgment. The US price was $2.65/kg in Q1 2026 ([Expert Market Research](https://www.expertmarketresearch.com/price-forecast/hydrogen-price-trends), a commercial source). At the latest prices the plant breaks even at about $2.62/kg |
+| Decision rule | Decide on last month's notified price, earn the profit at the actual price | OGRA announces prices during or after the month |
+| Price simulation | Resample the real monthly price ratios after removing their average rise ("detrending"). Set `detrend` to `False` in `config.py` to keep the rise | The 12 real gas changes average +1.6% a month, about x1.21 a year |
 | Electricity rate | B-3 average energy rate: Rs 27.00 from 11 Feb 2026, Rs 31 before | [Dawn](https://www.dawn.com/news/1973828) |
 | Exchange rate | Rs 276/USD | [SBP customer rates, 2 Dec 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-02-Decemeber-2026.pdf): 276.06 and 276.52 |
-| Electricity use, fixed cost, capacity factor | q_e 0.13 kWh/kg, F scaled from $0.11/kg, 90% | US EIA, AEO2026 Hydrogen Market Module assumptions, Tables 1 and 2 (SMR column). F is scaled up for our smaller plant: our assumption |
-| Gas use q_g | 0.1532 MMBtu/kg from `process_model.gas_needed()` (heat recovery and heat capacities still unsourced) | US EIA gives 0.18, which includes feedstock, heat and power |
-| Outputs | Mean, P10, P90 of yearly profit and months shut; hydrogen price sweep; four figures | |
+| Electricity use, fixed cost, capacity factor | q_e 0.13 kWh/kg, F scaled from $0.11/kg, 90% | US EIA, AEO2026 Hydrogen Market Module assumptions, Tables 1 and 2 (SMR column). We scaled F up for our smaller plant, which is our own assumption |
+| Gas use q_g | 0.1532 MMBtu/kg from `process_model.gas_needed()` (heat recovery and heat capacities still have no source) | US EIA gives 0.18, which includes feedstock, heat and power |
+| Outputs | Mean, P10 and P90 of yearly profit, months shut, the hydrogen price sweep and four figures | |
 
 All settings live in `config.py`.
 
@@ -52,19 +52,19 @@ python -m pytest                 # all tests should pass
 python main.py --demo            # whole pipeline on dummy electricity data (numbers are NOT results)
 ```
 
-Once `data/prices.csv` has been built (see `data/README.md`), run `python main.py`. It prints the headline numbers and saves tables to `results/` and figures to `figures/`.
+Once you have built `data/prices.csv` (see `data/README.md`), run `python main.py`. It prints the headline numbers, saves tables to `results/` and saves figures to `figures/`.
 
 ## Folder layout
 
 ```
 config.py            every constant, with its unit in the comment
-inputs.py            read and check the price table
+inputs.py            reads and checks the price table
 process_model.py     gas use per kg hydrogen (q_g) and CO2
 margin_model.py      margin, run-or-shut rule, yearly results, run_case()
 montecarlo.py        price paths and summary numbers
 sensitivity.py       hydrogen price sweep
 plots.py             four figures
-main.py              run the pipeline once, print the headline numbers, save tables and figures
+main.py              runs the pipeline, prints the headline numbers, saves tables and figures
 data/                price tables (see data/README.md)
 tests/               one test file per module
 notebooks/           the final notebook
@@ -85,8 +85,8 @@ figures/  results/   generated outputs
 
 ## Known limitations
 
-- The simulation resamples only 12 monthly price changes (April 2026 has no notified price), so the spread comes from a very small sample. The paths are not forecasts.
-- The hydrogen value ($3.00) is our judgment, and the average yearly profit is about zero near $2.90 per kg (between $2.75 and $3.00 in the sweep it turns from negative to positive). The plant size is a representative 15 t/day, not a specific plant. The fixed cost F is scaled from US reference data and is rough.
-- `q_g` depends on a guessed heat recovery and on average heat capacities that have no source yet (it ranges from 0.150 to 0.164 MMBtu/kg for 70% to 30% heat recovery).
-- Gas and electricity changes are drawn separately, and the gas prices come from news reports of OGRA notifications that still have to be checked against OGRA's own pages.
-- A refinery cannot stop desulphurising just because hydrogen is costly, so the plant is modelled as a merchant supplier whose customer has another hydrogen source. Restart costs, minimum downtime and take-or-pay gas contracts are neglected.
+- The simulation resamples only 12 monthly price changes, because April 2026 has no notified price. The spread therefore rests on a very small sample, and the paths are not forecasts.
+- The hydrogen value ($3.00) is our judgment. Mean yearly profit crosses zero at about $2.90 per kg: in the sweep it is negative at $2.75 and positive at $3.00. The plant size, 15 t/day, is representative and not a specific plant. The fixed cost F is scaled from US reference data, so treat it as rough.
+- `q_g` depends on a guessed heat recovery and on average heat capacities that have no source yet. It runs from 0.150 to 0.164 MMBtu/kg as heat recovery goes from 70% down to 30%.
+- Gas and electricity changes are drawn separately. The gas prices come from news reports of OGRA notifications, and they still need checking against OGRA's own pages.
+- A refinery cannot stop desulphurising just because hydrogen is costly, so we model the plant as a merchant supplier whose customer has another hydrogen source. Restart costs, minimum downtime and take-or-pay gas contracts are left out.
