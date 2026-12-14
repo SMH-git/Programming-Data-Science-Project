@@ -1,4 +1,4 @@
-"""Shared test setup. Tests run from the repository root: `python -m pytest`."""
+"""Shared test setup. The tests run from the repository root with `python -m pytest`."""
 import os
 import sys
 
