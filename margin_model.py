@@ -1,4 +1,4 @@
-# margin_model.py (Member 3)
+# margin_model.py
 import numpy as np
 import pandas as pd
 
