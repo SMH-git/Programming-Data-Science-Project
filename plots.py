@@ -1,4 +1,4 @@
-# plots.py (Member 6)
+# plots.py
 import os
 
 import numpy as np
