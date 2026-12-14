@@ -14,7 +14,7 @@ from inputs import make_demo_prices  # noqa: E402
 
 @pytest.fixture(scope="session")
 def demo_csv(tmp_path_factory):
-    """Draft gas prices + dummy electricity. For tests only."""
+    """Draft gas prices and a dummy electricity charge. For tests only."""
     return make_demo_prices(str(tmp_path_factory.mktemp("data") / "demo_prices.csv"))
 
 
