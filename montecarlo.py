@@ -1,4 +1,4 @@
-# montecarlo.py (Member 4)
+# montecarlo.py
 # Method (a bootstrap): start at the latest real price. Each month, multiply the price by a
 # ratio picked at random from the real month-to-month ratios. A price can never go negative.
 # DETREND: the real gas ratios average a rise. Left in, every simulated year would drift
@@ -42,7 +42,7 @@ def simulate_paths(prices, N=10_000, seed=42, detrend=True, gas_start=16.9839, e
     elec_r = price_ratios(prices["elec_usd_kwh"])
     if not gas_r or not elec_r:
         raise ValueError("Not enough prices to work out monthly changes. Fill in the electricity "
-                         "columns of data/prices.csv (Member 1), or use main.py --demo.")
+                         "columns of data/prices.csv (see data/README.md), or use main.py --demo.")
     if detrend:
         gas_r, elec_r = remove_drift(gas_r), remove_drift(elec_r)
     rng = random.Random(seed)                      # same seed, same paths
