@@ -2,11 +2,11 @@
 import pandas as pd
 
 def to_usd(rs, rate=276):
-    """Convert rupees to US dollars."""
+    """Converts rupees to US dollars."""
     return rs / rate
 
 def check_prices(df):
-    """Stop with an error if the table breaks one of our rules."""
+    """Stops with an error if the table breaks one of our rules."""
     gas = df["rlng_transmission_usd"]
     assert df["month"].is_monotonic_increasing, "months must be in order"
     assert gas.isna().sum() <= 1, "only April 2026 may be blank"
@@ -15,7 +15,7 @@ def check_prices(df):
     assert df.loc[has_price, "source_url"].notna().all(), "every price needs a source link"
 
 def load_prices(path, fx=276):
-    """Read prices.csv and return month, gas $/MMBtu, electricity $/kWh."""
+    """Reads prices.csv and returns month, gas $/MMBtu, electricity $/kWh."""
     df = pd.read_csv(path, parse_dates=["month"]).sort_values("month")
     check_prices(df)
     df["gas_usd_mmbtu"] = df["rlng_transmission_usd"]
@@ -23,7 +23,7 @@ def load_prices(path, fx=276):
     return df[["month", "gas_usd_mmbtu", "elec_usd_kwh"]].reset_index(drop=True)
 
 def build_prices(gas_csv, nepra_csv, out="prices.csv"):
-    """Join the gas table and the NEPRA table on the month of consumption."""
+    """Joins the gas table and the NEPRA table on the month of consumption."""
     gas = pd.read_csv(gas_csv, parse_dates=["month"]).rename(
         columns={"usd_per_mmbtu": "rlng_transmission_usd"})
     nepra = pd.read_csv(nepra_csv, parse_dates=["month"])   # month, energy_charge_rs, fca_rs
