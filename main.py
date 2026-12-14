@@ -1,6 +1,6 @@
 """Run the whole pipeline once, print the headline numbers and save the tables and figures.
 
-    python main.py           uses data/prices.csv (built by Member 1)
+    python main.py           uses data/prices.csv (see data/README.md)
     python main.py --demo    uses draft gas prices plus a DUMMY electricity charge
                              (for testing the pipeline; the numbers are not results,
                              and nothing is saved)
@@ -28,7 +28,7 @@ def main():
         cfg["prices_path"] = make_demo_prices("results/demo_prices.csv")
         print("DEMO MODE: dummy electricity table. These numbers are NOT results.\n")
     elif not os.path.exists(cfg["prices_path"]):
-        raise SystemExit(f"{cfg['prices_path']} not found. Member 1 builds it "
+        raise SystemExit(f"{cfg['prices_path']} not found. build it "
                          "(see data/README.md). To test the pipeline now, run: python main.py --demo")
 
     prices, gas, elec = build_paths(cfg)
