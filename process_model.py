@@ -13,13 +13,13 @@ def gas_needed(conv=0.84, recov=0.90, y=0.70, steam_ratio=3.0,
     """Natural gas per kg of hydrogen (MMBtu/kg) = gas fed + gas burned.
     Returns a dictionary with every step, so each one can be printed and checked.
 
-    Assumptions (change them here):
+    Assumptions (set by the arguments):
       conv 0.84, recov 0.90, y 0.70, steam_ratio 3 and furnace_eff 0.88 are typical values.
       heat_recovered 0.5 is a guess: the share of the feed and steam heating duty that comes
         back from hot process gas. q_g depends on it.
       The average heat capacities 57.7 and 38.1 J/mol/K in Step 2 have no source yet.
-        Replace them with sourced values (for example from the NIST Chemistry WebBook)
-        and name the source here.
+        They stay placeholders until sourced values (for example from the NIST
+        Chemistry WebBook) replace them, with the source named here.
     Sources: the reaction heats +206 and -41 kJ/mol are the two steps of the overall +165
       kJ/mol quoted in the proposal (reference [12]); methane HHV is 890.3 kJ/mol."""
     # Step 1 - mass balance: mol CH4 fed per kg H2 (1 kg H2 = 496 mol)
