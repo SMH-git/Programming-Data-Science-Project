@@ -23,7 +23,7 @@ def test_more_heat_recovery_means_less_gas():
 
 
 def test_tail_gas_covers_furnace_when_heat_is_small():
-    out = gas_needed(heat_recovered=1.0)       # DEMO: all feed and steam heat recovered
+    out = gas_needed(heat_recovered=1.0)       # demo case: all feed and steam heat recovered
     assert out["fuel_bought_MJ"] == 0.0
     assert math.isclose(out["q_g"], out["feed_mmbtu"])
 

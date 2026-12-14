@@ -27,7 +27,7 @@ def test_constant_prices_give_the_hand_value_every_month(cfg):
 
 
 def test_rule_uses_last_months_price(hand_cfg):
-    """Month 2 runs because month 1 looked good, but it earns the loss at its own price."""
+    """Month 1 runs because the start price looked good, but it earns the loss at its own price."""
     c = {**hand_cfg, "gas_start": 8.0, "elec_start": 0.1064}     # u(8.0) > 0, u(20) < 0
     gas = np.array([[20.0, 8.0] + [8.0] * 10])
     elec = np.full((1, 12), 0.1064)
