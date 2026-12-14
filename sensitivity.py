@@ -1,4 +1,4 @@
-# sensitivity.py (Member 5)
+# sensitivity.py
 import pandas as pd
 
 from margin_model import build_paths, run_case
