@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 
 def fake_results(N=2000, seed=0):
-    """Made-up arrays of the right shape, so plotting can start on day one."""
+    """Made-up arrays of the right shape, so plots can be built before real results exist."""
     rng = np.random.default_rng(seed)
     gas = 17 * np.exp(np.cumsum(rng.normal(0, 0.12, (N, 12)), axis=1))
     Z_no_rule = rng.normal(0, 3e6, (N, 12)) / 12
