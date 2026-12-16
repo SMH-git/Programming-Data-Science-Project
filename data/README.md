@@ -24,8 +24,8 @@ On 16 December 2026 the team searched again for OGRA's and NEPRA's own documents
 
 - Six gas rows (Oct 2025, Jan, Feb, Mar, May and Aug 2026) link to secondary pages. On 16 December 2026 five of the six values were compared with other news reports of OGRA's notifications and agree: Oct 2025 11.4381 (Tribune, Profit, ProPakistani, The News), Jan 2026 10.4136 (Profit, Tribune), Feb 2026 10.4686 and Mar 2026 12.4913 (ProPakistani, TechJuice, Profit), May 2026 15.6237 (Dunya News). The August 2026 transmission price 17.488 was not found in any report. Reports give the SNGPL distribution price for August as 19.0276, which is consistent with it (distribution/transmission was 1.088 in June and 1.090 in July). These checks do not replace the links: none of these rows is confirmed against OGRA's own notification, and the OGRA PDF opened for this check (`download/12855`) has no machine-readable text, so it can only be read by eye.
 - Six fuel adjustments (Sep 2025, Jan, May, Jun and Aug 2026, and Feb 2026) link to news or aggregator pages.
-- The November 2026 row of `nepra_b3.csv` links to a tariff decision with 11-02-2026 in its file name, not to an adjustment decision. The November adjustment is not published yet or we have not found it, so that cell stays blank.
-- The February 2026 energy charge is blank, because Rs 31 applied up to 10 February and Rs 27 from 11 February and we have not picked one.
+- The November 2026 row of `nepra_b3.csv` links to a tariff decision with 11-02-2026 in its file name, not to an adjustment decision. We could not find the November adjustment, so that cell stays blank. Setting it to 0 or to the October value (2.4155) moved the mean yearly profit by about 0.04 M$.
+- The February 2026 energy charge is blank, because Rs 31 applied up to 10 February and Rs 27 from 11 February and we have not picked one. Using Rs 31 or Rs 27 for it moved the mean yearly profit by about 0.03 M$, and the two choices differ from each other by less than 0.001 M$.
 
 ## Demo mode
 
