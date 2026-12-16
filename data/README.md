@@ -4,7 +4,7 @@
 |---|---|
 | `rlng_sngpl_transmission.csv` | SNGPL transmission RLNG price in $/MMBtu for each month from Sep 2025 to Nov 2026, with a source link on each row. Eight of the fourteen priced rows link to ogra.org.pk. The other six link to news or aggregator pages that we haven't yet checked against OGRA's own notification. The June and July 2026 rows share one OGRA link. April 2026 is blank on purpose, because OGRA lists no notification for it. |
 | `nepra_b3.csv` | The NEPRA B-3 energy charge (`energy_charge_rs`) and fuel charge adjustment (`fca_rs`) for each month, both in Rs/kWh, with a source link. The adjustment is keyed to the month of consumption, not the billing month, because it is billed about two months later. Eight of the fourteen adjustments link to NEPRA's own decisions. The rest link to news or aggregator pages. |
-| `prices.csv` | The two tables above joined on the month by `inputs.build_prices`. It is the file every other module reads. The month is written as `2025-09`. |
+| `prices.csv` | The two tables above joined on the month by `inputs.build_prices`, with electricity converted to USD per kWh at Rs 276 per USD. It is the file every other module reads. The month is written as `2025-09`. |
 
 Every row follows three rules: it has a source link, nothing is guessed, and April 2026 gas stays blank.
 

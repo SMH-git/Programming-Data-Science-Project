@@ -1,4 +1,4 @@
-"""Runs the whole pipeline, prints the headline numbers and saves the tables and figures.
+"""Runs the whole pipeline, prints the headline numbers, and saves the tables to results/ and the figures to figures/.
 
     python main.py           uses data/prices.csv (see data/README.md)
     python main.py --demo    uses the gas prices and a dummy electricity charge.

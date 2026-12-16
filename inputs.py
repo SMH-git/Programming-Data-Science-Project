@@ -1,4 +1,4 @@
-# inputs.py
+# inputs.py: converts currency, checks the price table and builds or loads data/prices.csv
 import pandas as pd
 
 def to_usd(rs, rate=276):

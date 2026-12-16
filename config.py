@@ -1,4 +1,5 @@
-# config.py: every constant lives here, with its unit noted in the comment
+# config.py: every constant lives here, with its unit noted in the comment.
+# The other modules import CFG from this file instead of hard-coding numbers.
 CFG = {
     "c_H": 3.0,             # $/kg hydrogen value: our own judgment. Headline case; the sweep runs $2 to $4
     "q_g": 0.1681,          # MMBtu/kg  from process_model.gas_needed() with its default assumptions (HHV).

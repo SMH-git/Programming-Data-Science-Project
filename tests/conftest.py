@@ -1,4 +1,5 @@
-"""Shared test setup. The tests run from the repository root with `python -m pytest`."""
+"""Shared test setup: puts the repository root on the import path and provides the demo-price
+and hand-check settings fixtures. Run the tests from the repository root with `python -m pytest`."""
 import os
 import sys
 

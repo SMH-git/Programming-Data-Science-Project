@@ -1,3 +1,4 @@
+# Tests for process_model.py: gas needed per kg of hydrogen, checked by hand and against Hess's law.
 import math
 
 from process_model import (CH4_HHV_MJ_PER_MOL, CO_HHV_MJ_PER_MOL, H2_HHV_MJ_PER_MOL,

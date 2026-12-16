@@ -1,4 +1,4 @@
-# margin_model.py
+# margin_model.py: margin per kg, break-even gas price and the monthly run-or-shut profit
 import numpy as np
 import pandas as pd
 
