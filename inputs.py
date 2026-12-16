@@ -33,9 +33,9 @@ def build_prices(gas_csv, nepra_csv, out="prices.csv"):
     return merged
 
 def make_demo_prices(out, gas_csv="data/rlng_sngpl_transmission.csv"):
-    """Demo only: draft gas prices plus a flat dummy electricity charge (Rs 27.00 + Rs 2.37).
-    It lets the pipeline run before the real NEPRA figures are collected,
-    so nothing computed from this table is a result."""
+    """Demo only: the gas prices plus a flat dummy electricity charge (Rs 27.00 + Rs 2.37).
+    It lets the pipeline run without the NEPRA figures, so nothing computed from this
+    table is a result."""
     gas = pd.read_csv(gas_csv, parse_dates=["month"]).rename(
         columns={"usd_per_mmbtu": "rlng_transmission_usd"})
     gas["energy_charge_rs"] = 27.00
