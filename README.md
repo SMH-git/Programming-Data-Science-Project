@@ -27,13 +27,13 @@ The program simulates 10,000 possible 12-month price paths. It builds each one b
 | Item | Choice | Basis |
 |---|---|---|
 | Plant size | 15 t/day | Hydrogen needed for diesel desulphurisation at Attock Refinery's 12,500 barrel/day unit |
-| Hydrogen value c_H | Sweep $2 to $4/kg, headline $3.00 | Our judgment. The US price was $2.65/kg in Q1 2026 ([Expert Market Research](https://www.expertmarketresearch.com/price-forecast/hydrogen-price-trends), a commercial source). At the latest prices the plant breaks even at about $2.62/kg |
+| Hydrogen value c_H | Sweep $2 to $4/kg, headline $3.00 | Our judgment. The US price was $2.65/kg in Q1 2026 ([Expert Market Research](https://www.expertmarketresearch.com/price-forecast/hydrogen-price-trends), a commercial source). At the latest prices the plant breaks even at about $2.87/kg |
 | Decision rule | Decide on last month's notified price, earn the profit at the actual price | OGRA announces prices during or after the month |
 | Price simulation | Resample the real monthly price ratios after removing their average rise ("detrending"). With `detrend` set to `False` in `config.py`, the rise is kept | The 12 real gas changes average +1.6% a month, about x1.21 a year |
 | Electricity rate | B-3 average energy rate: Rs 27.00 from 11 Feb 2026, Rs 31 before | [Dawn](https://www.dawn.com/news/1973828) |
 | Exchange rate | Rs 276/USD | [SBP customer rates, 2 Dec 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-02-Decemeber-2026.pdf): 276.06 and 276.52 |
 | Electricity use, fixed cost, capacity factor | q_e 0.13 kWh/kg, F scaled from $0.11/kg, 90% | US EIA, AEO2026 Hydrogen Market Module assumptions, Tables 1 and 2 (SMR column). We scaled F up for our smaller plant, which is our own assumption |
-| Gas use q_g | 0.1532 MMBtu/kg from `process_model.gas_needed()` (heat recovery and heat capacities still have no source) | US EIA gives 0.18, which includes feedstock, heat and power |
+| Gas use q_g | 0.1681 MMBtu/kg from `process_model.gas_needed()`. Methane conversion, hydrogen recovery, shift conversion and steam-to-carbon follow NREL/TP-570-27637, NETL 2022 and Colorado School of Mines slides (sources in the `process_model.py` docstring). Heat recovery (0.28) has no source and is fitted | US EIA gives 0.18 and NETL 0.175, both including heat and power. Both include steam export, which the model leaves out |
 | Outputs | Mean, P10 and P90 of yearly profit, months shut, the hydrogen price sweep and four figures | |
 
 All settings live in `config.py`.
@@ -87,7 +87,7 @@ figures/  results/   generated outputs
 ## Known limitations
 
 - The simulation resamples only 12 monthly price changes, because April 2026 has no notified price. The spread therefore rests on a very small sample, and the paths are not forecasts.
-- The hydrogen value ($3.00) is our judgment. Mean yearly profit crosses zero at about $2.90 per kg: in the sweep it is negative at $2.75 and positive at $3.00. The plant size, 15 t/day, is representative and not a specific plant. The fixed cost F is scaled from US reference data, so it is a rough figure.
-- `q_g` depends on a guessed heat recovery and on average heat capacities that have no source yet. It runs from 0.150 to 0.164 MMBtu/kg as heat recovery goes from 70% down to 30%.
+- The hydrogen value ($3.00) is our judgment. Mean yearly profit crosses zero at about $3.15 per kg: in the sweep it is negative at $3.00 and positive at $3.25. At $3.00 the plant loses money on average. The plant size, 15 t/day, is representative and not a specific plant. The fixed cost F is scaled from US reference data, so it is a rough figure.
+- `q_g` depends on the share of furnace heat taken from hot process gas, which no source states. We fitted it (0.28) so the total gas use is close to published plant totals, and those totals include steam export that the model leaves out. `q_g` runs from 0.150 to 0.184 MMBtu/kg as this share goes from 70% down to 0%.
 - Gas and electricity changes are drawn separately, from 12 gas changes and 11 electricity changes. Six of the 14 gas prices and six of the 14 fuel adjustments still link to news or aggregator pages and need checking against OGRA's and NEPRA's own documents. February and November 2026 have no electricity price (see `data/README.md`).
 - A refinery cannot stop desulphurising just because hydrogen is costly, so we model the plant as a merchant supplier whose customer has another hydrogen source. Restart costs, minimum downtime and take-or-pay gas contracts are left out.
