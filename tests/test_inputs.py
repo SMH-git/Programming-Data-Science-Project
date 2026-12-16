@@ -1,3 +1,4 @@
+# Tests for inputs.py: currency conversion and reading the price table.
 import pytest
 from inputs import check_prices, load_prices, to_usd
 
@@ -19,3 +20,15 @@ def test_check_prices_rejects_a_missing_link(demo_csv):
     df.loc[0, "source_url"] = None
     with pytest.raises(AssertionError):
         check_prices(df)
+
+
+def test_build_prices_keeps_both_links(tmp_path):
+    import pandas as pd
+    from inputs import build_prices
+    nepra = tmp_path / "nepra.csv"
+    pd.DataFrame({"month": ["2025-09", "2025-10"], "energy_charge_rs": [31.0, 31.0],
+                  "fca_rs": [1.0, 1.5], "source_url": ["http://a", "http://b"]}).to_csv(nepra, index=False)
+    out = tmp_path / "prices.csv"
+    build_prices("data/rlng_sngpl_transmission.csv", nepra, out)
+    df = load_prices(out)
+    assert df["elec_usd_kwh"].notna().sum() == 2          # only the two months with a NEPRA row

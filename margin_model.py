@@ -1,4 +1,4 @@
-# margin_model.py
+# margin_model.py: margin per kg, break-even gas price and the monthly run-or-shut profit
 import numpy as np
 import pandas as pd
 
@@ -23,10 +23,10 @@ def monthly_profit(gas, elec, cfg):
 
 
 def run_years(gas_paths, elec_paths, cfg, can_shut=True):
-    """Monthly profit Z and running flags for every simulated year, both of shape (N, 12).
+    """Returns monthly profit Z and running flags for every simulated year, both of shape (N, 12).
     The plant decides on last month's price (in month 1, the latest real price) and runs
-    if that margin was not negative. It earns its profit at this month's actual price.
-    With can_shut=False it never shuts down, which shows what the rule is worth."""
+    if that margin wasn't negative. It earns its profit at this month's actual price.
+    With can_shut=False it never shuts down, which shows what the shutdown rule is worth."""
     n_years = len(gas_paths)
     Z = np.zeros((n_years, 12))
     running = np.ones((n_years, 12), dtype=bool)

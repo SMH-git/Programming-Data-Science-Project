@@ -1,9 +1,9 @@
-"""Runs the whole pipeline, prints the headline numbers and saves the tables and figures.
+"""Runs the whole pipeline, prints the headline numbers, and saves the tables to results/ and the figures to figures/.
 
     python main.py           uses data/prices.csv (see data/README.md)
-    python main.py --demo    uses draft gas prices and a dummy electricity charge.
-                             It tests the pipeline, saves nothing, and its numbers
-                             are not results.
+    python main.py --demo    uses the gas prices and a dummy electricity charge.
+                             It only tests the pipeline. It saves nothing, and its
+                             numbers are not results.
 """
 import argparse
 import os

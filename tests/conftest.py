@@ -1,4 +1,5 @@
-"""Shared test setup. The tests run from the repository root with `python -m pytest`."""
+"""Shared test setup: puts the repository root on the import path and provides the demo-price
+and hand-check settings fixtures. Run the tests from the repository root with `python -m pytest`."""
 import os
 import sys
 
@@ -14,7 +15,7 @@ from inputs import make_demo_prices  # noqa: E402
 
 @pytest.fixture(scope="session")
 def demo_csv(tmp_path_factory):
-    """Draft gas prices and a dummy electricity charge. For tests only."""
+    """Gas prices and a dummy electricity charge. For tests only."""
     return make_demo_prices(str(tmp_path_factory.mktemp("data") / "demo_prices.csv"))
 
 
