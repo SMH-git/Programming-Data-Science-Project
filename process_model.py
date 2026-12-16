@@ -1,4 +1,4 @@
-# process_model.py
+# process_model.py: the gas use q_g in config.py comes from gas_needed() below
 # Gas needed per kg of hydrogen, from a mass balance and a heat balance.
 # Overall reaction, which needs heat: CH4 + 2 H2O -> CO2 + 4 H2
 
