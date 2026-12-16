@@ -1,3 +1,4 @@
+# Tests for inputs.py: currency conversion and reading the price table.
 import pytest
 from inputs import check_prices, load_prices, to_usd
 
