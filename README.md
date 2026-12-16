@@ -1,6 +1,6 @@
 # Monte Carlo Assessment of Operating Margin and Shutdown Risk for an SMR Hydrogen Plant
 
-Monte Carlo analysis of the operating margin and shutdown risk of a steam methane reforming (SMR) hydrogen plant under volatile Pakistani RLNG and electricity tariffs (CHE-226 Programming and Data Science, NUST SCME).
+A Monte Carlo study of how much a steam methane reforming (SMR) hydrogen plant would earn, and how often it would have to shut down, when Pakistani RLNG and electricity prices keep moving. It is our project for CHE-226 Programming and Data Science at NUST SCME.
 
 ## How the model works
 
@@ -20,7 +20,7 @@ annual profit   P = sum of 12 months
 | e | electricity price (energy charge + fuel adjustment) | $/kWh |
 | m, F | output of a running month, monthly fixed cost | kg, $ |
 
-The program simulates 10,000 possible 12-month price paths. It builds each one by resampling the real month-to-month price ratios (a bootstrap), starting from the latest price. Each month the plant decides on last month's price, which has already been announced, and earns its profit at this month's actual price. For yearly profit we report the mean, the 10th and 90th percentiles (P10, P90) and the average number of months shut. We then repeat the run for hydrogen values from $2 to $4 per kg. The break-even gas price is g* = (c_H - q_e*e) / q_g.
+The program simulates 10,000 possible 12-month price paths. To build each one, it takes the real month-to-month price ratios and resamples them at random (a bootstrap), starting from the latest price. Each month the plant decides whether to run based on last month's price, which has already been announced, and earns its profit at this month's actual price. For yearly profit we report the mean, the 10th and 90th percentiles (P10, P90) and the average number of months shut. Then we repeat the run for hydrogen values from $2 to $4 per kg. The break-even gas price is g* = (c_H - q_e*e) / q_g.
 
 ## Assumptions and sources
 
@@ -40,7 +40,7 @@ All settings live in `config.py`.
 
 ## Running the project
 
-The project needs Python 3.9 or newer. The code was tested with Python 3.13, numpy 2.5, pandas 3.0 and matplotlib 3.11. The commands below install it and run the tests and the demo.
+You need Python 3.9 or newer. We tested with Python 3.13, numpy 2.5, pandas 3.0 and matplotlib 3.11. These commands install everything, run the tests and run the demo.
 
 ```bash
 git clone https://github.com/SMH-git/Programming-Data-Science-Project.git
@@ -53,7 +53,7 @@ python main.py --demo            # whole pipeline on dummy electricity data (num
 python main.py                   # the real run on data/prices.csv
 ```
 
-The real run reads `data/prices.csv` (see `data/README.md`), prints the headline numbers, saves tables to `results/` and saves figures to `figures/`.
+The real run reads `data/prices.csv` (see `data/README.md`), prints the headline numbers, and saves tables to `results/` and figures to `figures/`.
 
 ## Folder layout
 
@@ -86,8 +86,8 @@ figures/  results/   generated outputs
 
 ## Known limitations
 
-- The simulation resamples only 12 monthly price changes, because April 2026 has no notified price. The spread therefore rests on a very small sample, and the paths are not forecasts.
-- The hydrogen value ($3.00) is our judgment. Mean yearly profit crosses zero at about $3.15 per kg: in the sweep it is negative at $3.00 and positive at $3.25. At $3.00 the plant loses money on average. The plant size, 15 t/day, is representative and not a specific plant. The fixed cost F is scaled from US reference data, so it is a rough figure.
-- `q_g` depends on the share of furnace heat taken from hot process gas, which no source states. We fitted it (0.28) so the total gas use is close to published plant totals, and those totals include steam export that the model leaves out. `q_g` runs from 0.150 to 0.184 MMBtu/kg as this share goes from 70% down to 0%.
-- Gas and electricity changes are drawn separately, from 12 gas changes and 11 electricity changes. Six of the 14 gas prices and six of the 14 fuel adjustments still link to news or aggregator pages and need checking against OGRA's and NEPRA's own documents. February and November 2026 have no electricity price (see `data/README.md`).
-- A refinery cannot stop desulphurising just because hydrogen is costly, so we model the plant as a merchant supplier whose customer has another hydrogen source. Restart costs, minimum downtime and take-or-pay gas contracts are left out.
+- We only have 12 monthly gas price changes to resample, because April 2026 has no notified price. The spread rests on a very small sample, and the simulated paths are not forecasts.
+- The hydrogen value ($3.00) is our own judgment. Mean yearly profit crosses zero at about $3.15 per kg: in the sweep it is negative at $3.00 and positive at $3.25, so at $3.00 the plant loses money on average. The 15 t/day plant size is representative, not a specific plant. We scaled the fixed cost F from US reference data, so treat it as a rough figure.
+- `q_g` depends on the share of the feed and steam heating that comes from hot process gas, and no source gives that share. We fitted it (0.28) so total gas use lands close to published plant totals, and those totals include steam export, which our model leaves out. As the share goes from 70% down to 0%, `q_g` runs from 0.150 to 0.184 MMBtu/kg.
+- We draw gas and electricity changes separately, from 12 gas changes and 11 electricity changes. Six of the 14 gas prices and six of the 14 fuel adjustments still link to news or aggregator pages, so they need checking against OGRA's and NEPRA's own documents. February and November 2026 have no electricity price (see `data/README.md`).
+- A refinery can't stop desulphurising just because hydrogen got expensive, so we model the plant as a merchant supplier whose customer has another hydrogen source. We leave out restart costs, minimum downtime and take-or-pay gas contracts.

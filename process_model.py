@@ -14,10 +14,11 @@ H2_HHV_MJ_PER_MOL = 0.2858     # H2 + 1/2 O2 -> H2O(l): 285.8 kJ/mol
 REFORMING_MJ_PER_MOL = 0.20617   # CH4 + H2O -> CO + 3 H2, Hess's law: +206.17 kJ/mol
 SHIFT_MJ_PER_MOL = 0.04117       # CO + H2O -> CO2 + H2, Hess's law: -41.17 kJ/mol (heat given back)
 
-# Heat capacities and water data. Checks: steam 373 to 1123 K gives 38.2 J/mol/K from GRI-Mech 3.0
-# data, and 38.9 from 500 to 1123 K from the NIST fit (the same data give 38.9 there too). Heating
-# liquid water at 25 C to steam at 850 C takes 74.9 kJ/mol with the constants below and 75.2 kJ/mol
-# from NIST formation enthalpies (vaporisation 44.00 kJ/mol at 25 C) plus the sensible heat above.
+# Heat capacities and water data. Two checks on them. For steam, GRI-Mech 3.0 data give 38.2 J/mol/K
+# averaged over 373 to 1123 K, and both the NIST fit and GRI-Mech give 38.9 over 500 to 1123 K.
+# Taking liquid water from 25 C to steam at 850 C needs 74.9 kJ/mol with the constants below, against
+# 75.2 kJ/mol from NIST formation enthalpies (vaporisation 44.00 kJ/mol at 25 C) plus the sensible
+# heat above.
 CH4_CP = 57.3                  # J/mol/K, mean from 25 to 850 C (NIST Shomate fit, 298 to 1300 K)
 STEAM_CP = 38.1                # J/mol/K, mean from 100 to 850 C. NIST gives 38.9 from 500 K to 1123 K and
                                # 35.22 at 500 K; with 33 to 35.22 below 500 K the mean is 37.9 to 38.3
@@ -46,11 +47,11 @@ def gas_needed(conv=0.81, recov=0.88, y=0.92, steam_ratio=3.0,
                            Methane's heating values are 1010.0 and 909.4 Btu/scf [3], a ratio of 1.11,
                            so 0.915 / 1.11 = 0.82. [5] is a weak source (no title or authors shown).
       heat_recovered 0.28  share of the feed and steam heating taken from hot process gas. No source
-                           states it. It is set so that the model's total gas use is close to the plant
+                           gives it. We set it so the model's total gas use lands close to the plant
                            totals in [1]: 159.6 MJ per kg H2 on a lower-heating-value basis, which is
                            159.6 x 1.11 / 1055.056 = 0.168 MMBtu/kg, and in [2]: 0.175 (3,712 GJ/h of
                            gas for 44,369 lb/h of H2). Both totals also include gas burned to make
-                           exported steam, which this model leaves out. So 0.28 is a fitted constant,
+                           exported steam, which this model leaves out, so 0.28 is a fitted constant,
                            not a measured share. Values from 0.0 to 0.7 give q_g from 0.184 down to
                            0.150 MMBtu/kg.
     Reaction heats: Hess's law on the NIST formation enthalpies above gives +206.17 and -41.17 kJ/mol,
@@ -69,8 +70,8 @@ def gas_needed(conv=0.81, recov=0.88, y=0.92, steam_ratio=3.0,
       [4] US patent 8,303,929, Process for producing a hydrogen-containing product gas, background.
       [5] Hydrogen reformer furnace report, University of Utah digital collection, item 10806, p. 7.
       [6] NIST Chemistry WebBook, NIST-JANAF tables (Chase, 1998): methane, water, CO, CO2.
-      [1], [2] and [3] were opened and the quoted figures found on 16 December 2026. [4] was opened
-      only for the steam-to-carbon statement. Page numbers came from an automated reader, so check
+      We opened [1], [2] and [3] on 16 December 2026 and found the quoted figures. We opened [4] only
+      for its steam-to-carbon statement. The page numbers came from an automated reader, so check
       them against the files.
     Checks made with our own calculations (not from a source):
       Equilibrium of CH4 + H2O at 870 C and 2.8 MPa (Cantera 3.2, GRI-Mech 3.0 thermodynamic data):
