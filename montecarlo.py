@@ -1,4 +1,4 @@
-# montecarlo.py
+# montecarlo.py: turns the real price ratios into simulated 12-month price paths
 # How it works (a bootstrap): start at the latest real price, then each month multiply it by
 # a ratio picked at random from the real month-to-month ratios. A price can never go negative
 # this way.
