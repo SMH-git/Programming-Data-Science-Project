@@ -27,6 +27,7 @@ def build_prices(gas_csv, nepra_csv, out="prices.csv"):
     gas = pd.read_csv(gas_csv, parse_dates=["month"]).rename(
         columns={"usd_per_mmbtu": "rlng_transmission_usd"})
     nepra = pd.read_csv(nepra_csv, parse_dates=["month"])   # month, energy_charge_rs, fca_rs
+    nepra = nepra.rename(columns={"source_url": "nepra_source_url"})   # keeps the gas link in source_url
     merged = gas.merge(nepra, on="month", how="left")
     merged.to_csv(out, index=False)
     return merged
