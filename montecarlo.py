@@ -1,10 +1,12 @@
-# montecarlo.py
-# Method (a bootstrap): start at the latest real price. Each month, multiply the price by a
-# ratio picked at random from the real month-to-month ratios, so a price never goes negative.
-# Detrending: the real gas ratios average a rise, and left in, every simulated year would
-# drift upwards. With detrend=True each ratio is divided by the average ratio, so prices
-# wander around the latest price. Gas and electricity ratios are picked separately, because
-# the electricity table covers fewer months and the real months do not line up.
+# montecarlo.py: turns the real price ratios into simulated 12-month price paths
+# How it works (a bootstrap): start at the latest real price, then each month multiply it by
+# a ratio picked at random from the real month-to-month ratios. A price can never go negative
+# this way.
+# Detrending: the real gas ratios average out to a rise, and if we left that in, every
+# simulated year would drift upwards. With detrend=True we divide each ratio by the average
+# ratio, so prices wander around the latest price instead. We pick gas and electricity ratios
+# separately, because the electricity table covers fewer months and the real months don't
+# line up.
 import math
 import random
 

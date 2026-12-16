@@ -1,4 +1,4 @@
-# inputs.py
+# inputs.py: converts currency, checks the price table and builds or loads data/prices.csv
 import pandas as pd
 
 def to_usd(rs, rate=276):
@@ -27,14 +27,15 @@ def build_prices(gas_csv, nepra_csv, out="prices.csv"):
     gas = pd.read_csv(gas_csv, parse_dates=["month"]).rename(
         columns={"usd_per_mmbtu": "rlng_transmission_usd"})
     nepra = pd.read_csv(nepra_csv, parse_dates=["month"])   # month, energy_charge_rs, fca_rs
+    nepra = nepra.rename(columns={"source_url": "nepra_source_url"})   # keeps the gas link in source_url
     merged = gas.merge(nepra, on="month", how="left")
     merged.to_csv(out, index=False)
     return merged
 
 def make_demo_prices(out, gas_csv="data/rlng_sngpl_transmission.csv"):
-    """Demo only: draft gas prices plus a flat dummy electricity charge (Rs 27.00 + Rs 2.37).
-    It lets the pipeline run before the real NEPRA figures are collected,
-    so nothing computed from this table is a result."""
+    """For demos only: the gas prices plus a flat dummy electricity charge (Rs 27.00 + Rs 2.37).
+    It lets the pipeline run without the NEPRA figures, so nothing computed from this
+    table counts as a result."""
     gas = pd.read_csv(gas_csv, parse_dates=["month"]).rename(
         columns={"usd_per_mmbtu": "rlng_transmission_usd"})
     gas["energy_charge_rs"] = 27.00
