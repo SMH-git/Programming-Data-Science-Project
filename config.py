@@ -8,7 +8,7 @@ CFG = {
     "F": 181_000,           # $ per month fixed cost: EIA $0.11/kg scaled up to our small plant (rough)
     "fx": 276,              # Rs per USD  (SBP customer rates, 2 Dec 2026)
     "gas_start": 16.9839,   # $/MMBtu, November 2026 notified price
-    "elec_start": 0.1064,   # $/kWh, (27.00 + 2.37) / 276
+    "elec_start": 0.1066,   # $/kWh, October 2026: (27.00 + 2.4155) / 276
     "N": 10_000,            # simulated years
     "seed": 42,             # fixed so results repeat
     "detrend": True,        # remove the average monthly price rise from the bootstrap
