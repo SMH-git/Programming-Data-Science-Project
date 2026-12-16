@@ -50,9 +50,10 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pytest                 # all tests should pass
 python main.py --demo            # whole pipeline on dummy electricity data (numbers are NOT results)
+python main.py                   # the real run on data/prices.csv
 ```
 
-Once `data/prices.csv` exists (see `data/README.md`), `python main.py` prints the headline numbers, saves tables to `results/` and saves figures to `figures/`.
+The real run reads `data/prices.csv` (see `data/README.md`), prints the headline numbers, saves tables to `results/` and saves figures to `figures/`.
 
 ## Folder layout
 
@@ -88,5 +89,5 @@ figures/  results/   generated outputs
 - The simulation resamples only 12 monthly price changes, because April 2026 has no notified price. The spread therefore rests on a very small sample, and the paths are not forecasts.
 - The hydrogen value ($3.00) is our judgment. Mean yearly profit crosses zero at about $2.90 per kg: in the sweep it is negative at $2.75 and positive at $3.00. The plant size, 15 t/day, is representative and not a specific plant. The fixed cost F is scaled from US reference data, so it is a rough figure.
 - `q_g` depends on a guessed heat recovery and on average heat capacities that have no source yet. It runs from 0.150 to 0.164 MMBtu/kg as heat recovery goes from 70% down to 30%.
-- Gas and electricity changes are drawn separately. The gas prices come from news reports of OGRA notifications, and they still need checking against OGRA's own pages.
+- Gas and electricity changes are drawn separately, from 12 gas changes and 11 electricity changes. Six of the 14 gas prices and six of the 14 fuel adjustments still link to news or aggregator pages and need checking against OGRA's and NEPRA's own documents. February and November 2026 have no electricity price (see `data/README.md`).
 - A refinery cannot stop desulphurising just because hydrogen is costly, so we model the plant as a merchant supplier whose customer has another hydrogen source. Restart costs, minimum downtime and take-or-pay gas contracts are left out.
