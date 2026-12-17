@@ -55,3 +55,19 @@ def test_run_case_shapes_and_repeatability(cfg):
 def test_shutdown_rule_is_worth_something_when_gas_is_high(cfg):
     out = run_case({**cfg, "N": 300, "c_H": 2.0})
     assert out["mean_profit"] > out["mean_profit_no_rule"]
+
+
+def test_run_years_matches_the_rule_applied_month_by_month(hand_cfg):
+    """The array version must give the same answer as deciding one month at a time."""
+    rng = np.random.default_rng(1)
+    gas, elec = rng.uniform(5, 30, (40, 12)), rng.uniform(0.05, 0.2, (40, 12))
+    Z, running = run_years(gas, elec, hand_cfg)
+    for year in range(40):
+        g_before, e_before = hand_cfg["gas_start"], hand_cfg["elec_start"]
+        for month in range(12):
+            runs = unit_margin(g_before, e_before, hand_cfg) >= 0
+            u_now = unit_margin(gas[year, month], elec[year, month], hand_cfg)
+            expected = hand_cfg["m"] * u_now - hand_cfg["F"] if runs else -hand_cfg["F"]   # a running month can still lose money
+            assert running[year, month] == runs
+            assert Z[year, month] == pytest.approx(expected)
+            g_before, e_before = gas[year, month], elec[year, month]
