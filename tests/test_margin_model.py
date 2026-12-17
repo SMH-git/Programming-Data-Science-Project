@@ -1,4 +1,5 @@
 # Tests for margin_model.py: margin per kg, break-even gas price and the run-or-shut rule.
+# They use a small hand-checkable config (not config.py), so the numbers can be redone on paper.
 import numpy as np
 import pytest
 from inputs import to_usd
