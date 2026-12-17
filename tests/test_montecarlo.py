@@ -1,7 +1,9 @@
+# Tests for montecarlo.py: price ratios, drift removal, the simulated paths and the summary numbers.
 import math
 
 import numpy as np
 import pytest
+from config import CFG
 from inputs import load_prices
 from montecarlo import price_ratios, remove_drift, simulate_paths, summarise, typical_ratio
 
@@ -61,3 +63,11 @@ def test_summarise_known_numbers():
 
 def test_sampling_error_of_a_probability_is_small():
     assert (0.5 * 0.5 / 10_000) ** 0.5 * 100 <= 0.5         # percentage points at N = 10,000
+
+
+def test_default_start_prices_match_config(prices):
+    # the defaults of simulate_paths must be the same numbers as config.py
+    g, e = simulate_paths(prices, 1, seed=1, detrend=False)
+    gas_r, elec_r = price_ratios(prices["gas_usd_mmbtu"]), price_ratios(prices["elec_usd_kwh"])
+    assert any(abs(g[0, 0] / CFG["gas_start"] - r) < 1e-12 for r in gas_r)
+    assert any(abs(e[0, 0] / CFG["elec_start"] - r) < 1e-12 for r in elec_r)
