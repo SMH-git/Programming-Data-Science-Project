@@ -1,3 +1,4 @@
+# Tests for montecarlo.py: price ratios, drift removal, the simulated paths and the summary numbers.
 import math
 
 import numpy as np
