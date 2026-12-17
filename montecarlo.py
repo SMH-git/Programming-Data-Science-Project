@@ -38,7 +38,7 @@ def remove_drift(ratios):
     return [r / typical for r in ratios]
 
 
-def simulate_paths(prices, N=10_000, seed=42, detrend=True, gas_start=16.9839, elec_start=0.1064):
+def simulate_paths(prices, N=10_000, seed=42, detrend=True, gas_start=16.9839, elec_start=0.1066):
     """Returns gas and electricity arrays, each of shape (N, 12)."""
     gas_r = price_ratios(prices["gas_usd_mmbtu"])
     elec_r = price_ratios(prices["elec_usd_kwh"])
