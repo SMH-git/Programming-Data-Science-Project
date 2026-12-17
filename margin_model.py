@@ -7,6 +7,9 @@
 #   q_e = electricity used per kg (kWh/kg)         e = electricity price ($/kWh)
 # If u is positive the plant makes money on every kg it sells. If u is negative, every kg
 # loses money, so the plant is better off shut and paying only the fixed cost F.
+#
+# In the pipeline: montecarlo.py supplies the simulated prices, this file turns them into
+# monthly profit with the run-or-shut rule, and main.py and sensitivity.py call it.
 import numpy as np
 import pandas as pd
 
