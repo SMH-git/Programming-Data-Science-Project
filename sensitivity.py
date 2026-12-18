@@ -87,6 +87,8 @@ def evaluate(elec_scale=1.0, fixed_gas=None, extras=False, **changes):
         "p_shutdown": float(shut.any(axis=1).mean()),          # P(at least one shut month)
         "mean_shutdown_months": float(shut.sum(axis=1).mean()),
         "mean_profit": float(annual.mean()),                   # $ per year, with shutdown rule
+        "p10_profit": float(out["p10_profit"]),                # $ per year, bad-year level
+        "p90_profit": float(out["p90_profit"]),                # $ per year, good-year level
         "mean_margin": float(annual.mean() / (12 * cfg["m"] * cfg["c_H"])),
     }
     if extras:
