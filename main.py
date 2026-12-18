@@ -14,20 +14,7 @@ import plots
 from config import CFG
 from inputs import make_demo_prices
 from margin_model import breakeven_gas, build_paths, real_months, run_case
-
-H2_PRICES = [2.00, 2.25, 2.50, 2.75, 3.00, 3.25, 3.50, 3.75, 4.00]    # $/kg
-
-
-def price_sweep(cfg, gas, elec):
-    """Profit and months shut at each hydrogen price. Every price reuses the same simulated
-    gas and electricity paths, so only the hydrogen price changes between rows."""
-    rows = []
-    for c in H2_PRICES:
-        r = run_case({**cfg, "c_H": c}, paths=(gas, elec), with_no_rule=False)
-        rows.append({"c_H": c, "mean_profit": r["mean_profit"], "p10_profit": r["p10_profit"],
-                     "p90_profit": r["p90_profit"], "mean_shut_months": r["mean_shut_months"]})
-    return pd.DataFrame(rows)
-
+from sensitivity import save_tables
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
@@ -45,7 +32,6 @@ def main():
 
     prices, gas, elec = build_paths(cfg)
     out = run_case(cfg, paths=(gas, elec))
-    sweep = price_sweep(cfg, gas, elec)
     table = real_months(prices, cfg)
     g_star = breakeven_gas(cfg["elec_start"], cfg)
     cost = cfg["q_g"] * cfg["gas_start"] + cfg["q_e"] * cfg["elec_start"]
@@ -57,18 +43,22 @@ def main():
     print(f"   mean {out['mean_profit'] / 1e6:+.2f}   P10 {out['p10_profit'] / 1e6:+.2f}"
           f"   P90 {out['p90_profit'] / 1e6:+.2f}   months shut {out['mean_shut_months']:.2f}")
     print(f"   never shutting down: mean {out['mean_profit_no_rule'] / 1e6:+.2f}\n")
-    print("Hydrogen price sweep (million $ per year):")
+    if args.demo:
+        print("Hydrogen price sweep and sensitivity tables: skipped in demo mode (they read data/prices.csv)")
+        return
+    # Member 5's module runs the sweep, the tornado and the scenarios and saves its four tables.
+    # plots.py still expects the older column names, so the sweep is renamed for the figure.
+    sweep = save_tables()["sweep_cH.csv"].rename(
+        columns={"c_H_usd_per_kg": "c_H", "mean_shutdown_months": "mean_shut_months"})
+    print("\nHydrogen price sweep (million $ per year):")
     for _, r in sweep.iterrows():
         print(f"   ${r['c_H']:.2f}   mean {r['mean_profit'] / 1e6:+6.2f}   P10 {r['p10_profit'] / 1e6:+6.2f}"
               f"   P90 {r['p90_profit'] / 1e6:+6.2f}   months shut {r['mean_shut_months']:5.2f}")
 
-    if args.demo:
-        return
     os.makedirs("results", exist_ok=True)
     pd.DataFrame([{k: out[k] for k in ("mean_profit", "p10_profit", "p90_profit",
                                        "mean_shut_months", "mean_profit_no_rule")}]).to_csv(
         "results/headline.csv", index=False)
-    sweep.to_csv("results/hydrogen_price_sweep.csv", index=False)
     table.to_csv("results/margin_each_month.csv", index=False)
     history = prices["gas_usd_mmbtu"].dropna().tolist()
     plots.save(plots.plot_price_fan(gas, history, g_star), "1_gas_prices_and_simulation")
