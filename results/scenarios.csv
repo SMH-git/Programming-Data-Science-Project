@@ -1,0 +1,6 @@
+scenario,note,p_shutdown,mean_shutdown_months,mean_profit,mean_margin,mean_profit_rule_A,mean_profit_no_shutdown,cost_of_late_notice
+"Base case (transmission gas, drift removed)",,0.8029,5.1053,-423165.2756986617,-0.02862609678326817,-184494.29172943023,-2661896.88114759,238670.98396923146
+"System gas Rs 2,300/MMBtu (held constant)",$8.33/MMBtu at Rs 276/USD,0.0,0.0,5639403.397172519,0.3814918584253353,5639403.397172519,5639403.397172519,0.0
+Drift kept (raw bootstrap),"Raw changes average about +1.6% per month, so prices trend upward",0.8564,6.0902,-954098.8639342209,-0.06454245654890721,-704488.6139416866,-4372784.243554653,249610.24999253429
+Stress: July-level gas $23.70,Starting price set to the July 2026 transmission price,1.0,9.7486,-1647806.6026058192,-0.11147008980928931,-1523423.685978709,-8674117.668767082,124382.91662711021
+Distribution-stage gas,NOT RUN: needs a distribution-stage price series from Member 1/4,,,,,,,
