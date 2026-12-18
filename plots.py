@@ -1,4 +1,4 @@
-# plots.py
+# plots.py: rough draft of the figures. Ayesha (Member 6) updates it to use the real results tables
 import os
 
 import numpy as np
