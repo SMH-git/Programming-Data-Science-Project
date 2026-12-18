@@ -1,3 +1,4 @@
+# Rough draft of the figure tests. Ayesha (Member 6) updates them along with plots.py
 import plots
 
 

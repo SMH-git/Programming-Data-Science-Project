@@ -14,7 +14,19 @@ import plots
 from config import CFG
 from inputs import make_demo_prices
 from margin_model import breakeven_gas, build_paths, real_months, run_case
-from sensitivity import sweep_cH
+
+H2_PRICES = [2.00, 2.25, 2.50, 2.75, 3.00, 3.25, 3.50, 3.75, 4.00]    # $/kg
+
+
+def price_sweep(cfg, gas, elec):
+    """Profit and months shut at each hydrogen price. Every price reuses the same simulated
+    gas and electricity paths, so only the hydrogen price changes between rows."""
+    rows = []
+    for c in H2_PRICES:
+        r = run_case({**cfg, "c_H": c}, paths=(gas, elec), with_no_rule=False)
+        rows.append({"c_H": c, "mean_profit": r["mean_profit"], "p10_profit": r["p10_profit"],
+                     "p90_profit": r["p90_profit"], "mean_shut_months": r["mean_shut_months"]})
+    return pd.DataFrame(rows)
 
 
 def main():
@@ -33,7 +45,7 @@ def main():
 
     prices, gas, elec = build_paths(cfg)
     out = run_case(cfg, paths=(gas, elec))
-    sweep = sweep_cH(cfg)
+    sweep = price_sweep(cfg, gas, elec)
     table = real_months(prices, cfg)
     g_star = breakeven_gas(cfg["elec_start"], cfg)
     cost = cfg["q_g"] * cfg["gas_start"] + cfg["q_e"] * cfg["elec_start"]

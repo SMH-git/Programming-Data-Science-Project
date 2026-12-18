@@ -1,3 +1,4 @@
+<!-- Rough draft. Ayesha (Member 6) finishes this README. -->
 # Monte Carlo Assessment of Operating Margin and Shutdown Risk for an SMR Hydrogen Plant
 
 A Monte Carlo study of how much a steam methane reforming (SMR) hydrogen plant would earn, and how often it would have to shut down, when Pakistani RLNG and electricity prices keep moving. It is our project for CHE-226 Programming and Data Science at NUST SCME. The sections below explain the model, where the numbers come from and how to run it.
