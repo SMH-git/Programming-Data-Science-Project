@@ -72,3 +72,9 @@ def test_save_tables_writes_all_csvs(tmp_path):
     for name in ["sweep_cH.csv", "tornado_mean_profit.csv",
                  "tornado_p_shutdown.csv", "scenarios.csv"]:
         assert not pd.read_csv(tmp_path / name).empty
+
+
+def test_sweep_has_p10_and_p90_for_the_figure():
+    sw = s.sweep_cH([3.0])
+    assert {"p10_profit", "p90_profit"} <= set(sw.columns)
+    assert sw["p10_profit"].iloc[0] <= sw["mean_profit"].iloc[0] <= sw["p90_profit"].iloc[0]
