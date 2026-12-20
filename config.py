@@ -1,17 +1,16 @@
-# config.py: every constant lives here, with its unit noted in the comment.
-# The other modules import CFG from this file instead of hard-coding numbers.
+# All settings in one place. The other files read CFG instead of using their own numbers.
+# Where each number comes from: references.txt (the "ref" numbers below).
 CFG = {
-    "c_H": 3.0,             # $/kg hydrogen value: our own judgment. Headline case; the sweep runs $2 to $4
-    "q_g": 0.1681,          # MMBtu/kg  from process_model.gas_needed() with its default assumptions (HHV).
-                            # heat_recovered (0.28) is a fitted assumption, see the process_model docstring
-    "q_e": 0.13,            # kWh/kg    US EIA AEO2026 Hydrogen Market Module, Table 2 (SMR)
-    "m": 410_625,           # kg per running month  (15,000 x 365/12 x 0.90)
-    "F": 181_000,           # $ per month fixed cost: EIA $0.11/kg scaled up to our small plant (rough)
-    "fx": 276,              # Rs per USD  (SBP customer rates, 2 Dec 2026)
-    "gas_start": 16.9839,   # $/MMBtu, November 2026 notified price
+    "c_H": 3.0,             # $/kg, hydrogen value. Our own choice; the sweep runs $2 to $4
+    "q_g": 0.1681,          # MMBtu/kg, gas per kg of hydrogen. Output of process_model.gas_needed()
+    "q_e": 0.13,            # kWh/kg, electricity per kg of hydrogen (ref 7)
+    "m": 410_625,           # kg per running month: 15,000 kg/day x 365/12 x 0.90
+    "F": 181_000,           # $/month fixed cost, scaled up from EIA's $0.11/kg (ref 7). Rough
+    "fx": 276,              # Rs per USD (ref 8)
+    "gas_start": 16.9839,   # $/MMBtu, November 2026 price
     "elec_start": 0.1066,   # $/kWh, October 2026: (27.00 + 2.4155) / 276
     "N": 10_000,            # simulated years
-    "seed": 42,             # fixed so results repeat
-    "detrend": True,        # remove the average monthly price rise from the bootstrap
+    "seed": 42,             # fixed so the results repeat
+    "detrend": True,        # remove the average monthly price rise from the simulation
     "prices_path": "data/prices.csv",
 }
