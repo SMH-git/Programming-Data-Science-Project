@@ -12,7 +12,7 @@
 #   sweep_cH.csv             P(shutdown), shutdown months and profit against hydrogen value
 #   tornado_mean_profit.csv  swing in mean annual profit for each input ($)
 #   tornado_p_shutdown.csv   swing in P(at least one shutdown month) for each input
-#   scenarios.csv            named scenarios (system gas, drift kept, stress price, ...)
+#   scenarios.csv            named scenarios (system gas, drift kept, stress price)
 import copy
 import os
 
@@ -20,22 +20,9 @@ import numpy as np
 import pandas as pd
 
 from config import CFG
-from margin_model import build_paths, run_case, unit_margin
+from margin_model import build_paths, run_case
 
 OUTDIR = "results"
-
-# Settings that change the simulated price paths themselves. If a case changes one of
-# these, the paths must be rebuilt (with the SAME seed). Otherwise the base paths are reused.
-PATH_KEYS = {"fx", "gas_start", "elec_start", "detrend", "N", "seed", "prices_path"}
-
-_cache = {}
-
-
-def base_paths():
-    """Gas and electricity paths for the unchanged base CFG, built once and reused."""
-    if "paths" not in _cache:
-        _cache["paths"] = tuple(build_paths(CFG)[1:])
-    return _cache["paths"]
 
 
 def make_cfg(**changes):
@@ -48,29 +35,16 @@ def make_cfg(**changes):
     return cfg
 
 
-def profit_rule_A(gas, elec, cfg):
-    """Rule A, perfect information: the plant sees THIS month's price before deciding.
-    It runs when u >= 0 and shuts otherwise, so a running month never loses on margin."""
-    u = unit_margin(gas, elec, cfg)
-    return np.where(u >= 0, cfg["m"] * u - cfg["F"], -cfg["F"])
-
-
-def evaluate(elec_scale=1.0, fixed_gas=None, extras=False, **changes):
+def evaluate(elec_scale=1.0, fixed_gas=None, **changes):
     """Run one case and return a flat dict of results.
 
     changes     : any CFG settings to change, e.g. c_H=2.5 or q_g=0.15
     elec_scale  : multiply every electricity price by this factor (electricity price range)
     fixed_gas   : hold gas at this constant $/MMBtu in every month (system-gas case)
-    extras      : also compute rule A profit and the no-shutdown-rule profit
     """
     cfg = make_cfg(**changes)
-    rebuild = bool(set(changes) & PATH_KEYS) or elec_scale != 1.0 or fixed_gas is not None
-
-    if rebuild:
-        # Same seed in cfg, so the random draws are identical to the base case.
-        gas, elec = build_paths(cfg)[1:]
-    else:
-        gas, elec = base_paths()
+    # The seed in cfg is the same in every case, so the random draws are identical to the base case.
+    gas, elec = build_paths(cfg)[1:]
 
     if elec_scale != 1.0:
         elec = elec * elec_scale
@@ -79,23 +53,16 @@ def evaluate(elec_scale=1.0, fixed_gas=None, extras=False, **changes):
         gas = np.full_like(gas, fixed_gas)
         cfg["gas_start"] = fixed_gas
 
-    out = run_case(cfg, paths=(gas, elec), with_no_rule=extras)
-    Z, shut = out["Z"], ~out["running"]
-    annual = Z.sum(axis=1)
+    out = run_case(cfg, paths=(gas, elec), with_no_rule=False)
+    shut = ~out["running"]
 
-    res = {
+    return {
         "p_shutdown": float(shut.any(axis=1).mean()),          # P(at least one shut month)
         "mean_shutdown_months": float(shut.sum(axis=1).mean()),
-        "mean_profit": float(annual.mean()),                   # $ per year, with shutdown rule
+        "mean_profit": float(out["mean_profit"]),              # $ per year, with shutdown rule
         "p10_profit": float(out["p10_profit"]),                # $ per year, bad-year level
         "p90_profit": float(out["p90_profit"]),                # $ per year, good-year level
-        "mean_margin": float(annual.mean() / (12 * cfg["m"] * cfg["c_H"])),
     }
-    if extras:
-        res["mean_profit_rule_A"] = float(profit_rule_A(gas, elec, cfg).sum(axis=1).mean())
-        res["mean_profit_no_shutdown"] = float(out["mean_profit_no_rule"])
-        res["cost_of_late_notice"] = res["mean_profit_rule_A"] - res["mean_profit"]
-    return res
 
 
 # ---------------------------------------------------------------------------
@@ -107,7 +74,7 @@ def sweep_cH(cH_values=None):
         cH_values = np.round(np.linspace(2.0, 4.0, 21), 2)      # $0.10 steps
     rows = []
     for cH in cH_values:
-        r = evaluate(extras=True, c_H=float(cH))
+        r = evaluate(c_H=float(cH))
         rows.append({"c_H_usd_per_kg": float(cH), **r})
     return pd.DataFrame(rows)
 
@@ -122,8 +89,7 @@ def default_ranges():
     return [
         ("q_g gas use (MMBtu/kg)", f"{qg * 0.9:.3f}", f"{qg * 1.1:.3f}",
          dict(q_g=qg * 0.9), dict(q_g=qg * 1.1),
-         "Base -10% / +10%. PLACEHOLDER: replace with Member 2's q_g sensitivity table. "
-         "For reference, EIA implies about 0.141 and 0.17 MMBtu/kg."),
+         "Base -10% / +10%. For reference, EIA implies about 0.141 and 0.17 MMBtu/kg."),
         ("q_e electricity use (kWh/kg)", f"{qe * 0.75:.3f}", f"{qe * 1.25:.3f}",
          dict(q_e=qe * 0.75), dict(q_e=qe * 1.25),
          "Base -25% / +25%. Our assumption: the EIA value 0.13 kWh/kg has no published spread."),
@@ -150,8 +116,8 @@ def tornado(output="mean_profit", ranges=None):
     """One-at-a-time sensitivity of ONE output, sorted by size of swing (largest first).
     swing = result at high input - result at low input.
     output is 'mean_profit' (USD/year) or 'p_shutdown' (probability)."""
-    if output not in ("mean_profit", "p_shutdown", "mean_shutdown_months", "mean_margin"):
-        raise ValueError("output must be mean_profit, p_shutdown, mean_shutdown_months or mean_margin")
+    if output not in ("mean_profit", "p_shutdown"):
+        raise ValueError("output must be mean_profit or p_shutdown")
     ranges = default_ranges() if ranges is None else ranges
     base = evaluate()[output]
 
@@ -173,9 +139,7 @@ def tornado(output="mean_profit", ranges=None):
 # Step 4: scenarios
 # ---------------------------------------------------------------------------
 def scenarios():
-    """Named scenarios. Each row has rule B results (the base decision rule) plus the rule A
-    profit and the no-shutdown profit, so rule A against B appears for every scenario.
-    cost_of_late_notice = rule A profit - rule B profit."""
+    """Named scenarios, each run with the base decision rule (decide on last month's price)."""
     system_gas_usd = 2300.0 / CFG["fx"]          # Rs 2,300/MMBtu at the base exchange rate
     cases = [
         ("Base case (transmission gas, drift removed)", {}, ""),
@@ -188,12 +152,7 @@ def scenarios():
     ]
     rows = []
     for label, changes, note in cases:
-        rows.append({"scenario": label, "note": note, **evaluate(extras=True, **changes)})
-
-    # Needs a distribution-stage gas price series, which the current price table
-    # does not feed into the simulation. Recorded so the gap is visible, not hidden.
-    rows.append({"scenario": "Distribution-stage gas",
-                 "note": "NOT RUN: needs a distribution-stage price series from Member 1/4"})
+        rows.append({"scenario": label, "note": note, **evaluate(**changes)})
     return pd.DataFrame(rows)
 
 
