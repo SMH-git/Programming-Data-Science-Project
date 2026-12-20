@@ -47,8 +47,9 @@ def main():
         print("Hydrogen price sweep and sensitivity tables: skipped in demo mode (they read data/prices.csv)")
         return
     # Member 5's module runs the sweep, the tornado and the scenarios and saves its four tables.
-    # plots.py still expects the older column names, so the sweep is renamed for the figure.
-    sweep = save_tables()["sweep_cH.csv"].rename(
+    # plots.py uses shorter column names for the sweep, so it is renamed for the figures.
+    tables = save_tables()
+    sweep = tables["sweep_cH.csv"].rename(
         columns={"c_H_usd_per_kg": "c_H", "mean_shutdown_months": "mean_shut_months"})
     print("\nHydrogen price sweep (million $ per year):")
     for _, r in sweep.iterrows():
@@ -65,6 +66,8 @@ def main():
     plots.save(plots.plot_real_months(table), "2_profit_each_month")
     plots.save(plots.plot_profit_hist(out["Z"], out["Z_no_rule"]), "3_yearly_profit")
     plots.save(plots.plot_h2_effect(sweep), "4_effect_of_h2_price")
+    plots.save(plots.plot_shutdown_probability(sweep), "5_shutdown_probability")
+    plots.save(plots.plot_tornado(tables["tornado_mean_profit.csv"]), "6_tornado_mean_profit")
     print("\nSaved tables to results/ and figures to figures/")
 
 
