@@ -1,4 +1,6 @@
-# All settings in one place. The other files read CFG instead of using their own numbers.
+# config.py: every setting of the project in one place (prices file, plant size, costs, hydrogen value, seed).
+# The model, the simulation, the sensitivity runs, the figures and the notebook all read CFG,
+# so a number changed here changes the whole project.
 # Where each number comes from: references.txt (the "ref" numbers below).
 CFG = {
     "c_H": 3.0,             # $/kg, hydrogen value. Our own choice; the sweep runs $2 to $4
