@@ -4,7 +4,7 @@
 |---|---|
 | `rlng_sngpl_transmission.csv` | SNGPL transmission RLNG price in $/MMBtu for each month from Sep 2025 to Nov 2026, with a source link on each row. Eight of the fourteen priced rows link to ogra.org.pk. The other six link to news or aggregator pages that we haven't yet checked against OGRA's own notification. The June and July 2026 rows share one OGRA link. April 2026 is blank on purpose, because OGRA lists no notification for it. |
 | `nepra_b3.csv` | The NEPRA B-3 energy charge (`energy_charge_rs`) and fuel charge adjustment (`fca_rs`) for each month, both in Rs/kWh, with a source link. The adjustment is keyed to the month of consumption, not the billing month, because it is billed about two months later. Eight of the fourteen adjustments link to NEPRA's own decisions. The rest link to news or aggregator pages. |
-| `prices.csv` | The two tables above joined on the month by `inputs.build_prices`, with electricity converted to USD per kWh at Rs 276 per USD. It is the file every other module reads. The month is written as `2025-09`. |
+| `prices.csv` | The two tables above joined on the month, with electricity converted to USD per kWh at Rs 276 per USD. It is the file every other module reads. The month is written as `2025-09`. |
 
 Every row follows three rules: it has a source link, nothing is guessed, and April 2026 gas stays blank.
 
@@ -26,7 +26,3 @@ On 16 December 2026 the team searched again for OGRA's and NEPRA's own documents
 - Six fuel adjustments (Sep 2025, Jan, May, Jun and Aug 2026, and Feb 2026) link to news or aggregator pages.
 - The November 2026 row of `nepra_b3.csv` links to a tariff decision with 11-02-2026 in its file name, not to an adjustment decision. We could not find the November adjustment, so that cell stays blank. Setting it to 0 or to the October value (2.4155) moved the mean yearly profit by about 0.04 M$.
 - The February 2026 energy charge is blank, because Rs 31 applied up to 10 February and Rs 27 from 11 February and we have not picked one. Using Rs 31 or Rs 27 for it moved the mean yearly profit by about 0.03 M$, and the two choices differ from each other by less than 0.001 M$.
-
-## Demo mode
-
-`python main.py --demo` runs the pipeline on the gas table with a flat dummy electricity charge (Rs 27.00 + Rs 2.37). It's a quick check that the code runs. Its numbers are not results. `python main.py` uses `prices.csv`.

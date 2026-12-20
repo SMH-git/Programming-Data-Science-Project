@@ -57,7 +57,7 @@ The tornado shows that the starting gas price matters far more than anything els
 
 ## Running the project
 
-You need Python 3.9 or newer. We tested with Python 3.13, numpy 2.5, pandas 3.0 and matplotlib 3.11. These commands install everything, run the tests and run the demo.
+You need Python 3.9 or newer. We tested with Python 3.13, numpy 2.5, pandas 3.0 and matplotlib 3.11. These commands install everything, run the tests and run the project.
 
 ```bash
 git clone https://github.com/SMH-git/Programming-Data-Science-Project.git
@@ -66,7 +66,6 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pytest                 # all tests should pass
-python main.py --demo            # whole pipeline on dummy electricity data (numbers are NOT results)
 python main.py                   # the real run on data/prices.csv
 ```
 

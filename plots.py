@@ -4,35 +4,9 @@
 import os
 
 import numpy as np
-import pandas as pd
 import matplotlib
 matplotlib.use("Agg")                 # draw to files, no window needed
 import matplotlib.pyplot as plt
-
-
-def fake_results(N=2000, seed=0):
-    """Made-up arrays of the right shape, so plots can be built before real results exist."""
-    rng = np.random.default_rng(seed)
-    gas = 17 * np.exp(np.cumsum(rng.normal(0, 0.12, (N, 12)), axis=1))
-    Z_no_rule = rng.normal(0, 3e6, (N, 12)) / 12
-    Z = np.maximum(Z_no_rule, -181_000)
-    h2 = [2.0, 2.5, 3.0, 3.5, 4.0]
-    sweep = pd.DataFrame({"c_H": h2, "mean_profit": [-1.8e6, -1.0e6, 0.3e6, 2.1e6, 4.2e6],
-                          "p10_profit": [-2.2e6, -2.3e6, -2.3e6, -1.8e6, -0.9e6],
-                          "p90_profit": [-0.6e6, 1.5e6, 4.0e6, 6.5e6, 8.9e6],
-                          "mean_shut_months": [9.5, 7.3, 3.8, 2.2, 1.3],
-                          "p_shutdown": [1.0, 0.95, 0.80, 0.55, 0.30]})
-    tornado = pd.DataFrame({"input": ["Gas price start", "Fixed cost F", "q_g gas use"],
-                            "low_input": ["10", "45,000", "0.151"],
-                            "high_input": ["24", "181,000", "0.185"],
-                            "base_result": [-0.4e6] * 3,
-                            "result_at_low": [3.5e6, 1.2e6, 0.3e6],
-                            "result_at_high": [-1.6e6, -0.4e6, -0.9e6],
-                            "abs_swing": [5.1e6, 1.6e6, 1.2e6]})
-    months = pd.DataFrame({"month": ["Jun 2026", "Jul 2026", "Aug 2026"],
-                           "monthly_profit": [-83_000, -181_000, 165_000]})
-    return {"gas": gas, "Z": Z, "Z_no_rule": Z_no_rule, "running": rng.random((N, 12)) > 0.2,
-            "sweep": sweep, "months": months, "tornado": tornado}
 
 
 def plot_price_fan(gas, history=None, g_star=None):

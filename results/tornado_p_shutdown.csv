@@ -1,6 +1,6 @@
 input,low_input,high_input,output_measured,base_result,result_at_low,result_at_high,swing,abs_swing,reason
 Gas price start (USD/MMBtu),10.41,23.70,p_shutdown,0.8029,0.2292,1.0,0.7708,0.7708,Observed SNGPL transmission range in 2026: January $10.41 to July $23.70. Moves the starting price; all simulated paths scale with it.
-q_g gas use (MMBtu/kg),0.151,0.185,p_shutdown,0.8029,0.6657,1.0,0.33430000000000004,0.33430000000000004,"Base -10% / +10%. PLACEHOLDER: replace with Member 2's q_g sensitivity table. For reference, EIA implies about 0.141 and 0.17 MMBtu/kg."
+q_g gas use (MMBtu/kg),0.151,0.185,p_shutdown,0.8029,0.6657,1.0,0.33430000000000004,0.33430000000000004,"Base -10% / +10%. For reference, EIA implies about 0.141 and 0.17 MMBtu/kg."
 q_e electricity use (kWh/kg),0.098,0.163,p_shutdown,0.8029,0.8021,0.8038,0.0016999999999999238,0.0016999999999999238,Base -25% / +25%. Our assumption: the EIA value 0.13 kWh/kg has no published spread.
 Electricity price (Rs/kWh),23.67,35.68,p_shutdown,0.8029,0.8028,0.804,0.0012000000000000899,0.0012000000000000899,NEPRA B-3 off-peak Rs 23.67 and peak Rs 35.68 against the Rs 27.00 average. Applied as a scale factor on the whole electricity price (fuel adjustment included).
 Exchange rate (Rs/USD),276,288,p_shutdown,0.8029,0.8029,0.8028,-9.999999999998899e-05,9.999999999998899e-05,"SBP customer rate Rs 276 against the one-year forward Rs 287.20 (4 Dec 2026). Gas is priced in dollars, so this only changes the rupee electricity price."
