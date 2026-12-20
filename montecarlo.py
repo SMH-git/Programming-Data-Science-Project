@@ -45,7 +45,7 @@ def simulate_paths(prices, N=10_000, seed=42, detrend=True, gas_start=16.9839, e
     if not gas_r or not elec_r:
         raise ValueError("Not enough prices to work out monthly changes. The gas and electricity "
                          "columns of data/prices.csv each need two consecutive months (see "
-                         "data/README.md). main.py --demo uses dummy electricity data instead.")
+                         "data/README.md).")
     if detrend:
         gas_r, elec_r = remove_drift(gas_r), remove_drift(elec_r)
     rng = random.Random(seed)                      # same seed, same paths
