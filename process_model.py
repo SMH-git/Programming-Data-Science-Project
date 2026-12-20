@@ -73,16 +73,8 @@ def gas_needed(conv=0.81, recov=0.88, y=0.92, steam_ratio=3.0,
       We opened [1], [2] and [3] on 16 December 2026 and found the quoted figures. We opened [4] only
       for its steam-to-carbon statement. The page numbers came from an automated reader, so check
       them against the files.
-    Checks made with our own calculations (not from a source):
-      Equilibrium of CH4 + H2O at 870 C and 2.8 MPa (Cantera 3.2, GRI-Mech 3.0 thermodynamic data):
-      methane conversion 0.777 at steam-to-carbon 2.56 and 0.82 at 3.0, so conv 0.81 is an
-      equilibrium value and agrees with the "more than 77 percent" in [2]. Water-gas shift
-      equilibrium on that gas gives CO conversion 0.90 at 300 C, 0.95 at 250 C and 0.97 at 220 C,
-      consistent with 92% in [1] and up to 97.2% in [2]. Steam mean heat capacity 373 to 1123 K from
-      the same data is 38.2 J/mol/K. Methane mean heat capacity 298 to 1123 K from the NIST Shomate
-      fit is 57.3 J/mol/K.
-      For comparison only, US EIA AEO2026 Hydrogen Market Module, Table 2, gives 0.18 MMBtu/kg, which
-      includes heat and power."""
+    For comparison only, US EIA AEO2026 Hydrogen Market Module, Table 2, gives 0.18 MMBtu/kg, which
+    includes heat and power."""
     # Step 1 - mass balance: mol CH4 fed per kg H2 (1 kg H2 = 496 mol)
     # each CH4 that reacts gives (3 + y) H2; only conv of it reacts, and only recov of the H2 is kept
     ch4 = H2_MOL_PER_KG / (recov * conv * (3 + y))               # mol CH4 fed
