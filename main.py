@@ -1,6 +1,6 @@
-"""Runs the whole pipeline, prints the headline numbers, and saves the tables to results/ and the figures to figures/.
+"""Runs the whole project: prints the headline numbers, saves the tables to results/ and the figures to figures/.
 
-    python main.py           uses data/prices.csv (see data/README.md)
+    python main.py        reads data/prices.csv (see data/README.md)
 """
 import os
 
@@ -10,6 +10,7 @@ import plots
 from config import CFG
 from margin_model import breakeven_gas, build_paths, real_months, run_case
 from sensitivity import save_tables
+
 
 def main():
     cfg = dict(CFG)
@@ -30,8 +31,9 @@ def main():
     print(f"   mean {out['mean_profit'] / 1e6:+.2f}   P10 {out['p10_profit'] / 1e6:+.2f}"
           f"   P90 {out['p90_profit'] / 1e6:+.2f}   months shut {out['mean_shut_months']:.2f}")
     print(f"   never shutting down: mean {out['mean_profit_no_rule'] / 1e6:+.2f}\n")
-    # Member 5's module runs the sweep, the tornado and the scenarios and saves its four tables.
-    # plots.py uses shorter column names for the sweep, so it is renamed for the figures.
+
+    # sensitivity.py runs the hydrogen price sweep, the tornado and the scenarios and saves its four tables.
+    # plots.py uses shorter column names for the sweep, so we rename them here.
     tables = save_tables()
     sweep = tables["sweep_cH.csv"].rename(
         columns={"c_H_usd_per_kg": "c_H", "mean_shutdown_months": "mean_shut_months"})
@@ -45,6 +47,7 @@ def main():
                                        "mean_shut_months", "mean_profit_no_rule")}]).to_csv(
         "results/headline.csv", index=False)
     table.to_csv("results/margin_each_month.csv", index=False)
+
     history = prices["gas_usd_mmbtu"].dropna().tolist()
     plots.save(plots.plot_price_fan(gas, history, g_star), "1_gas_prices_and_simulation")
     plots.save(plots.plot_real_months(table), "2_profit_each_month")

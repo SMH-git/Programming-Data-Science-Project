@@ -1,17 +1,15 @@
-# sensitivity.py: hydrogen-value sweep, tornado tables and scenario runs (Member 5)
+# Hydrogen price sweep, tornado tables and scenarios.
 #
-# Question answered here: how does shutdown risk change as hydrogen value rises, and
-# which input matters most?
+# Question: how does shutdown risk change as the hydrogen price rises, and which input matters most?
 #
-# Every case copies the base CFG, changes ONE thing, and calls margin_model.run_case().
-# The random seed is never changed, so every case sees the same random price draws and
-# differences between cases come from the input we changed, not from simulation noise.
-# The base CFG in config.py is never modified.
+# Every case copies CFG, changes one thing, and calls run_case(). The seed never changes, so
+# every case sees the same random prices and a difference between cases comes from the input
+# we changed. CFG itself is never modified.
 #
-# Tables written to results/ for Member 6 (plain CSV, ready to plot):
-#   sweep_cH.csv             P(shutdown), shutdown months and profit against hydrogen value
-#   tornado_mean_profit.csv  swing in mean annual profit for each input ($)
-#   tornado_p_shutdown.csv   swing in P(at least one shutdown month) for each input
+# Tables saved to results/:
+#   sweep_cH.csv             P(shutdown), months shut and profit for each hydrogen price
+#   tornado_mean_profit.csv  change in mean yearly profit for each input ($)
+#   tornado_p_shutdown.csv   change in P(at least one shut month) for each input
 #   scenarios.csv            named scenarios (system gas, drift kept, stress price)
 import copy
 import os
@@ -26,7 +24,7 @@ OUTDIR = "results"
 
 
 def make_cfg(**changes):
-    """A COPY of CFG with the given settings changed. A typo in a name raises an error."""
+    """A copy of CFG with the given settings changed. A misspelled name raises an error."""
     unknown = set(changes) - set(CFG)
     if unknown:
         raise KeyError(f"Not in config.py: {sorted(unknown)}")
@@ -36,19 +34,18 @@ def make_cfg(**changes):
 
 
 def evaluate(elec_scale=1.0, fixed_gas=None, **changes):
-    """Run one case and return a flat dict of results.
+    """Run one case and return its results as a dictionary.
 
-    changes     : any CFG settings to change, e.g. c_H=2.5 or q_g=0.15
-    elec_scale  : multiply every electricity price by this factor (electricity price range)
-    fixed_gas   : hold gas at this constant $/MMBtu in every month (system-gas case)
+    changes     any CFG settings to change, e.g. c_H=2.5 or q_g=0.15
+    elec_scale  multiply every electricity price by this factor
+    fixed_gas   hold gas at this price ($/MMBtu) in every month
     """
     cfg = make_cfg(**changes)
-    # The seed in cfg is the same in every case, so the random draws are identical to the base case.
-    gas, elec = build_paths(cfg)[1:]
+    gas, elec = build_paths(cfg)[1:]          # same seed in every case, so the same random draws
 
     if elec_scale != 1.0:
         elec = elec * elec_scale
-        cfg["elec_start"] = cfg["elec_start"] * elec_scale   # month-1 decision uses it too
+        cfg["elec_start"] = cfg["elec_start"] * elec_scale   # the month-1 decision uses it too
     if fixed_gas is not None:
         gas = np.full_like(gas, fixed_gas)
         cfg["gas_start"] = fixed_gas
@@ -57,21 +54,18 @@ def evaluate(elec_scale=1.0, fixed_gas=None, **changes):
     shut = ~out["running"]
 
     return {
-        "p_shutdown": float(shut.any(axis=1).mean()),          # P(at least one shut month)
+        "p_shutdown": float(shut.any(axis=1).mean()),     # chance of at least one shut month
         "mean_shutdown_months": float(shut.sum(axis=1).mean()),
-        "mean_profit": float(out["mean_profit"]),              # $ per year, with shutdown rule
-        "p10_profit": float(out["p10_profit"]),                # $ per year, bad-year level
-        "p90_profit": float(out["p90_profit"]),                # $ per year, good-year level
+        "mean_profit": float(out["mean_profit"]),         # $ per year
+        "p10_profit": float(out["p10_profit"]),
+        "p90_profit": float(out["p90_profit"]),
     }
 
 
-# ---------------------------------------------------------------------------
-# Step 1: hydrogen-value sweep
-# ---------------------------------------------------------------------------
 def sweep_cH(cH_values=None):
-    """P(shutdown), mean shutdown months and mean profit at each hydrogen value."""
+    """Results at each hydrogen price. The default is $2 to $4 in $0.10 steps."""
     if cH_values is None:
-        cH_values = np.round(np.linspace(2.0, 4.0, 21), 2)      # $0.10 steps
+        cH_values = np.round(np.linspace(2.0, 4.0, 21), 2)
     rows = []
     for cH in cH_values:
         r = evaluate(c_H=float(cH))
@@ -79,11 +73,8 @@ def sweep_cH(cH_values=None):
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------------------------------------
-# Steps 2-3: tornado
-# ---------------------------------------------------------------------------
 def default_ranges():
-    """(input, low label, high label, low settings, high settings, reason)."""
+    """One row per input: name, low label, high label, low settings, high settings, reason."""
     qg, qe = CFG["q_g"], CFG["q_e"]
     e0, fx0 = CFG["elec_start"], CFG["fx"]
     return [
@@ -112,17 +103,16 @@ def default_ranges():
     ]
 
 
-def tornado(output="mean_profit", ranges=None):
-    """One-at-a-time sensitivity of ONE output, sorted by size of swing (largest first).
-    swing = result at high input - result at low input.
-    output is 'mean_profit' (USD/year) or 'p_shutdown' (probability)."""
+def tornado(output="mean_profit"):
+    """Move one input at a time from low to high and see how much the output moves.
+    Sorted with the biggest swing first. swing = result at high input - result at low input.
+    output is 'mean_profit' ($/year) or 'p_shutdown' (probability)."""
     if output not in ("mean_profit", "p_shutdown"):
         raise ValueError("output must be mean_profit or p_shutdown")
-    ranges = default_ranges() if ranges is None else ranges
     base = evaluate()[output]
 
     rows = []
-    for name, low_label, high_label, low_set, high_set, reason in ranges:
+    for name, low_label, high_label, low_set, high_set, reason in default_ranges():
         lo = evaluate(**low_set)[output]
         hi = evaluate(**high_set)[output]
         rows.append({
@@ -135,12 +125,9 @@ def tornado(output="mean_profit", ranges=None):
     return df.reset_index(drop=True)
 
 
-# ---------------------------------------------------------------------------
-# Step 4: scenarios
-# ---------------------------------------------------------------------------
 def scenarios():
-    """Named scenarios, each run with the base decision rule (decide on last month's price)."""
-    system_gas_usd = 2300.0 / CFG["fx"]          # Rs 2,300/MMBtu at the base exchange rate
+    """Named scenarios, each run with the base rule (decide on last month's price)."""
+    system_gas_usd = 2300.0 / CFG["fx"]          # Rs 2,300/MMBtu in dollars
     cases = [
         ("Base case (transmission gas, drift removed)", {}, ""),
         ("System gas Rs 2,300/MMBtu (held constant)", {"fixed_gas": system_gas_usd},
@@ -150,15 +137,10 @@ def scenarios():
         ("Stress: July-level gas $23.70", {"gas_start": 23.70},
          "Starting price set to the July 2026 transmission price"),
     ]
-    rows = []
-    for label, changes, note in cases:
-        rows.append({"scenario": label, "note": note, **evaluate(**changes)})
+    rows = [{"scenario": label, "note": note, **evaluate(**changes)} for label, changes, note in cases]
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------------------------------------
-# Save everything for Member 6
-# ---------------------------------------------------------------------------
 def save_tables(outdir=OUTDIR):
     os.makedirs(outdir, exist_ok=True)
     tables = {
