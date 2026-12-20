@@ -1,4 +1,6 @@
-# Hydrogen price sweep, tornado tables and scenarios.
+# sensitivity.py: tests how much the answer depends on our inputs. Repeats the margin_model.py run for
+# other hydrogen prices, moves one input at a time (tornado) and runs four scenarios. Its tables
+# go to results/ and feed the figures in plots.py.
 #
 # Question: how does shutdown risk change as the hydrogen price rises, and which input matters most?
 #
