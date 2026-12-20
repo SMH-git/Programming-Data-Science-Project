@@ -80,7 +80,7 @@ python main.py                   # runs the project on data/prices.csv
 
 `python main.py` reads `data/prices.csv` (see `data/README.md`), prints the headline numbers, saves the tables to `results/` and the figures to `figures/`.
 
-The notebook does the same steps with the explanations next to the code. Open it with `jupyter notebook notebooks/smr_monte_carlo.ipynb`, then choose Kernel, Restart and Run All.
+The notebook does the same steps with the explanations next to the code. Open it with `jupyter notebook "Notebook/SMR Monte Carlo Simulation.ipynb"`, then choose Kernel, Restart and Run All.
 
 ## Files
 
@@ -96,7 +96,7 @@ main.py              runs everything, prints the headline numbers, saves tables 
 references.txt       sources for every number and assumption
 data/                the price tables (see data/README.md)
 tests/               one test file for each module
-notebooks/           the whole project as a story, in a notebook
+Notebook/            the whole project as a story, in a notebook
 results/, figures/   the output files
 ```
 
