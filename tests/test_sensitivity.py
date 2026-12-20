@@ -1,5 +1,4 @@
-# tests/test_sensitivity.py: checks for sensitivity.py (Member 5)
-# Run from the repo root:  python -m pytest tests/test_sensitivity.py
+# Tests for sensitivity.py: the hydrogen price sweep, the tornado table and the four scenarios.
 import copy
 
 import numpy as np

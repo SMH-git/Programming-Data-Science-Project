@@ -1,4 +1,5 @@
-# Reads the price table and converts rupees to dollars.
+# inputs.py: the project's data entry point. Reads data/prices.csv, checks it and converts rupees to dollars.
+# Its price table is what montecarlo.py resamples, and what the notebook shows as the real months.
 import pandas as pd
 
 

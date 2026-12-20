@@ -1,5 +1,5 @@
-"""Shared test setup: puts the repository root on the import path and provides the settings
-fixtures. Run the tests from the repository root with `python -m pytest`."""
+"""Shared setup for every test file in tests/: puts the repository root on the import path and gives the
+tests the real settings and price table. Run all tests from the repository root with `python -m pytest`."""
 import os
 import sys
 

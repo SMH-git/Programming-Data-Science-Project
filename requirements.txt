@@ -1,3 +1,5 @@
+# Packages the project needs: numpy and pandas for the model, matplotlib for the figures,
+# pytest for the tests, notebook for the Jupyter notebook.
 numpy
 pandas
 matplotlib

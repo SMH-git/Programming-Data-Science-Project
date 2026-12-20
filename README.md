@@ -85,19 +85,20 @@ The notebook does the same steps with the explanations next to the code. Open it
 ## Files
 
 ```
-config.py            every setting, with its unit
-inputs.py            reads and checks the price table
-process_model.py     gas used per kg of hydrogen (q_g) and CO2
-margin_model.py      margin, run-or-shut rule, yearly results
-montecarlo.py        simulated price paths and the summary numbers
-sensitivity.py       hydrogen price sweep, tornado tables and scenarios
+config.py            every setting of the project in one place, with its unit
+inputs.py            reads and checks the price table (data/prices.csv)
+process_model.py     chemical engineering: gas used per kg of hydrogen (q_g) and CO2
+montecarlo.py        simulates 10,000 years of gas and electricity prices
+margin_model.py      the economics: margin, run-or-shut rule, yearly profit
+sensitivity.py       how far the answer depends on the inputs: price sweep, tornado, scenarios
 plots.py             the six figures
-main.py              runs everything, prints the headline numbers, saves tables and figures
-references.txt       sources for every number and assumption
-data/                the price tables (see data/README.md)
-tests/               one test file for each module
-Notebook/            the whole project as a story, in a notebook
-results/, figures/   the output files
+main.py              runs the whole project, prints the headline numbers, saves tables and figures
+references.txt       source of every number and assumption
+data/                the real monthly price tables, with sources (see data/README.md)
+tests/               one test file for each module, all on the real data
+Notebook/            the project told step by step, with the explanations next to the code
+results/             tables written by main.py (the notebook reads four of them)
+figures/             the six figures written by main.py
 ```
 
 ## Limitations
