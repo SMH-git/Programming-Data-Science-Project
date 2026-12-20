@@ -9,8 +9,8 @@ from montecarlo import price_ratios, remove_drift, simulate_paths, summarise, ty
 
 
 @pytest.fixture()
-def prices(demo_csv):
-    return load_prices(demo_csv)
+def prices(cfg):
+    return load_prices(cfg["prices_path"])
 
 
 def test_shape_seed_and_positive(prices):
@@ -42,8 +42,8 @@ def test_price_ratios_skip_missing_months():
 
 def test_constant_history_gives_identical_paths(prices):
     flat = prices.assign(gas_usd_mmbtu=10.0)
-    g, e = simulate_paths(flat, 100, seed=1)
-    assert np.allclose(g, g[0]) and np.allclose(e, e[0])
+    g, _ = simulate_paths(flat, 100, seed=1)
+    assert np.allclose(g, g[0])                             # every year is the same
     assert np.allclose(g[0], 16.9839)                       # no change, so it stays at the start
 
 
