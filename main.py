@@ -1,34 +1,21 @@
 """Runs the whole pipeline, prints the headline numbers, and saves the tables to results/ and the figures to figures/.
 
     python main.py           uses data/prices.csv (see data/README.md)
-    python main.py --demo    uses the gas prices and a dummy electricity charge.
-                             It only tests the pipeline. It saves nothing, and its
-                             numbers are not results.
 """
-import argparse
 import os
 
 import pandas as pd
 
 import plots
 from config import CFG
-from inputs import make_demo_prices
 from margin_model import breakeven_gas, build_paths, real_months, run_case
 from sensitivity import save_tables
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("--demo", action="store_true", help="use dummy electricity data")
-    args = parser.parse_args()
-
     cfg = dict(CFG)
-    if args.demo:
-        os.makedirs("results", exist_ok=True)
-        cfg["prices_path"] = make_demo_prices("results/demo_prices.csv")
-        print("Demo mode: dummy electricity table. These numbers are not results.\n")
-    elif not os.path.exists(cfg["prices_path"]):
-        raise SystemExit(f"{cfg['prices_path']} not found. It is built from the two tables described in "
-                         "data/README.md. The pipeline runs without it with: python main.py --demo")
+    if not os.path.exists(cfg["prices_path"]):
+        raise SystemExit(f"{cfg['prices_path']} not found. Run main.py from the repository folder. "
+                         "The price tables are described in data/README.md.")
 
     prices, gas, elec = build_paths(cfg)
     out = run_case(cfg, paths=(gas, elec))
@@ -43,9 +30,6 @@ def main():
     print(f"   mean {out['mean_profit'] / 1e6:+.2f}   P10 {out['p10_profit'] / 1e6:+.2f}"
           f"   P90 {out['p90_profit'] / 1e6:+.2f}   months shut {out['mean_shut_months']:.2f}")
     print(f"   never shutting down: mean {out['mean_profit_no_rule'] / 1e6:+.2f}\n")
-    if args.demo:
-        print("Hydrogen price sweep and sensitivity tables: skipped in demo mode (they read data/prices.csv)")
-        return
     # Member 5's module runs the sweep, the tornado and the scenarios and saves its four tables.
     # plots.py uses shorter column names for the sweep, so it is renamed for the figures.
     tables = save_tables()
