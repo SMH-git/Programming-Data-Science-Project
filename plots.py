@@ -1,4 +1,6 @@
-# The six figures. Each plot_ function returns a matplotlib figure, and save() writes it to figures/.
+# plots.py: draws the project's six figures (gas prices, monthly profit, yearly profit, hydrogen price effect,
+# shutdown probability, tornado) from the model results and the tables in results/.
+# Each plot_ function returns a matplotlib figure, and save() writes it to figures/.
 import os
 
 import numpy as np
