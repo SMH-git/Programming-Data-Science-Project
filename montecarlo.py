@@ -1,5 +1,4 @@
-# montecarlo.py: the random part of the project. Simulates 12-month gas and electricity price paths by
-# resampling the real monthly price changes. margin_model.py turns these paths into profit.
+# montecarlo.py: simulates 12-month gas and electricity price paths by resampling the real monthly changes.
 #
 # Start at the latest real price. Each month, multiply the price by a ratio picked at random
 # from the real month-to-month ratios. A price can never go negative this way.
