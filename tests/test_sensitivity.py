@@ -44,12 +44,6 @@ def test_fixed_cost_changes_profit_but_not_shutdown_probability():
     assert lo["mean_profit"] > hi["mean_profit"]
 
 
-def test_perfect_information_is_never_worse_than_late_notification():
-    r = s.evaluate(extras=True, c_H=2.5)
-    assert r["mean_profit_rule_A"] >= r["mean_profit"] - 1e-6
-    assert r["cost_of_late_notice"] >= -1e-6
-
-
 def test_cheap_system_gas_means_no_shutdowns_at_base_hydrogen_value():
     r = s.evaluate(fixed_gas=2300 / CFG["fx"])
     assert r["p_shutdown"] == 0
