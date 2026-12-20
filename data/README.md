@@ -1,7 +1,5 @@
 # Data
 
-The real monthly gas and electricity prices the whole project runs on, with the source of each row.
-
 | File | What it holds |
 |---|---|
 | `rlng_sngpl_transmission.csv` | SNGPL transmission RLNG price in $/MMBtu for each month from Sep 2025 to Nov 2026, with a source link on each row. Eight of the fourteen priced rows link to ogra.org.pk. The other six link to news or aggregator pages that we haven't yet checked against OGRA's own notification. The June and July 2026 rows share one OGRA link. April 2026 is blank on purpose, because OGRA lists no notification for it. |

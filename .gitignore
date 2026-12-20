@@ -1,4 +1,4 @@
-# Files Python, pytest and Jupyter create while the project runs; they stay out of the repository.
+# Temporary files from Python, pytest and Jupyter.
 __pycache__/
 *.pyc
 .pytest_cache/

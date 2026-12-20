@@ -1,7 +1,5 @@
-# margin_model.py: the economics, and the centre of the project. It takes q_g (process_model.py) and the
-# simulated prices (montecarlo.py) and works out the margin per kg of hydrogen, the gas price where the
-# plant should shut, and the yearly profit with the run-or-shut rule. sensitivity.py, plots.py and
-# main.py all use its results.
+# margin_model.py: the economics. Margin per kg of hydrogen, the gas price where the plant should shut,
+# and the yearly profit with the run-or-shut rule.
 #
 #   u = c_H - q_g*g - q_e*e
 #   c_H = hydrogen value ($/kg)

@@ -1,7 +1,5 @@
 REFERENCES
 
-The sources behind the whole project: the data, the process model and the economic inputs.
-
 Every source, number and assumption used in the code is listed here. The code only
 says "ref 7" (or similar) and points to this file.
 Part 1 lists the sources. Part 2 explains the inputs of the gas-use model in

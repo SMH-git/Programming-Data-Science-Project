@@ -1,6 +1,4 @@
-"""main.py: the one command that runs the whole project, from the price table to the figures.
-It reads data/prices.csv, simulates the prices, runs the plant model, prints the headline numbers,
-saves the tables to results/ and draws the six figures to figures/.
+"""main.py: runs the whole project and saves the tables to results/ and the figures to figures/.
 
     python main.py        reads data/prices.csv (see data/README.md)
 """

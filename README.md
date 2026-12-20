@@ -97,7 +97,7 @@ references.txt       source of every number and assumption
 data/                the real monthly price tables, with sources (see data/README.md)
 tests/               one test file for each module, all on the real data
 Notebook/            the project told step by step, with the explanations next to the code
-results/             tables written by main.py (the notebook reads four of them)
+results/             tables written by main.py
 figures/             the six figures written by main.py
 ```
 

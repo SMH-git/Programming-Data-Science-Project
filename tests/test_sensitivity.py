@@ -1,4 +1,4 @@
-# Tests for sensitivity.py: the hydrogen price sweep, the tornado table and the four scenarios.
+# Tests for sensitivity.py.
 import copy
 
 import numpy as np

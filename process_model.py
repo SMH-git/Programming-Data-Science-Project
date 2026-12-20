@@ -1,5 +1,4 @@
-# process_model.py: the chemical engineering behind the economics. Works out the gas needed per kg of
-# hydrogen (mass balance and heat balance), which is the q_g in config.py that margin_model.py uses. Sources and reasons for the numbers: references.txt.
+# process_model.py: gas needed per kg of hydrogen (q_g in config.py), from a mass and heat balance. Sources and reasons for the numbers: references.txt.
 # Overall reaction (needs heat): CH4 + 2 H2O -> CO2 + 4 H2
 
 H2_MOL_PER_KG = 496.0          # 1000 g / 2.016 g per mol
